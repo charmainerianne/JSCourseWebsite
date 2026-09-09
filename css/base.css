@@ -1,0 +1,44 @@
+:root {
+    --bg-main: #f7fa78;
+    --bg-surface: #ffffff;
+    --bg-alt: #e8f5e9;
+    --primary: #2e7d32;
+    --primary-hover: #1b5e20;
+    --accent: #81c784;
+    --text-main: #212121;
+    --border-muted: #555555;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.96);
+    --radius: 10px;
+    --transition: all 0.25s ease-in-out;
+}
+
+body.dark-mode {
+    --bg-main: #121b14;
+    --bg-surface: #1a271c;
+    --bg-alt: #162218;
+    --primary: #81c784;
+    --primary-hover: #a5d6a7;
+    --accent: #2e7d32;
+    --text-main: #e8f5e9;
+    --text-muted: #b0bec5;
+    --border-color: #2e4a31;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3;
+}

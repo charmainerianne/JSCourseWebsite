@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale-scale=1.0"/>
+    <title>JavaScript Basic Course Objectives</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">JS<span>Basics</span></a>
+            <nav class="nav-links">
+                <a href="#objectives">Objectives</a>
+                <a href="#tracker">Tracker</a>
+                <a href="#quiz">Quiz</a>
+                <a href="#feedback">Feedback</a>
+            </nav>
+            <button id="themeToggle" class="btn btn-secondary">Toggle Dark Mode</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="container hero-content">
+                <span class="badge">BSIT IV-B</span>
+                <h1>JavaScript Basic Course Objectives</h1>
+                <p>Learn core programming concepts with interactive examples, quizzes, and feedback.</p>
+                <div class="hero-actions">
+                    <a href="#objectives" class="btn btn-primary">Get Started</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="objectives" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Core Course Objectives</h2>
+                    <p>Explore the key elements of JavaScript Programming</p>
+                </div>
+                <div class="cards-grid">
+                    <div class="card clickable-card" data-topic="variables">
+                        <div class="card-icon">01</div>
+                        <h3>Variables & Data Types</h3>
+                        <p>Understand <code>let</code>, <code>const</code>, primitive types, and basic arithmetic and logical operators.</p>
+                        <span class="card-hint">Click to view details &rarr;</span>
+                    </div>
+                    <div class="card clickable-card" data-topic="conditionals">
+                        <div class="card-icon">02</div>
+                        <h3>Conditionals & Logic</h3>
+                        <p>Direct program execution using <code>if/else</code> branches and switch statements.</p>
+                        <span class="card-hint">Click to view details &rarr;</span>
+                    </div>
+                    <div class="card clickable-card" data-topic="loops">
+                        <div class="card-icon">03</div>
+                        <h3>Loops and Iteration</h3>
+                        <p>Automate repetitive actions using standard <code>for</code> and <code>while</code> loops.</p>
+                        <span class="card-hint">Click to view details &rarr;</span>
+                    </div>
+                    <div class="card clickable-card" data-topic="functions">
+                        <div class="card-icon">04</div>
+                        <h3>Functions & Scope</h3>
+                        <p>Write reusable blocks of logic, accept, arguments, return values, and manage variable scope.</p>
+                        <span class="card-hint">Click to view details &rarr;</span>
+                    </div>
+                    <div class="card clickable-card" data-topic="dom">
+                        <div class="card-icon">05</div>
+                        <h3>DOM & Event Handling</h3>
+                        <p>Select HTML elements, modify content dynamically, and respond to user clicks and keystrokes</p>
+                        <span class="card-hint">Click to view details &rarr;</span>
+                    </div>
+                    <div class="card clickable-card" data-topic="arrays">
+                        <div class="card-icon">06</div>
+                        <h3>Arrays and Objects</h3>
+                        <p>Store, organize, and transform complex collections of data using standard JavaScript lists and objects.</p>
+                        <span class="card-hint">Click to view details &rarr;</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="drawerOverlay" class="drawer-overlay hidden"></div>
+
+        <aside id="objectiveDrawer" class="drawer">
+            <div class="drawer-header">
+                <button id="closeDrawerBtn" class="drawer-close-btn" type="button" aria-label="Close details">&times;</button>
+                <span class="drawer-tag" id="drawerTag">Objective</span>
+            </div>
+            <div class="drawer-body">
+                <div class="drawer-content-grid">
+                    <div class="drawer-left-pane">
+                        <div class="drawer-intro">
+                            <h2 id="drawerTitle">Topic Title</h2>
+                            <p id="drawerDescription" class="drawer-desc"></p>
+                        </div>
+
+                        <div class="drawer-block">
+                            <h3>Key Concepts</h3>
+                            <ul id="drawerKeyPoints" class="drawer-list"></ul>
+                        </div>
+                        <div id="drawerDetailedBreakdown" class="drawer-breakdown-area"></div>
+                    </div>
+
+                    <div class="drawer-right-pane">
+                        <h3>Code Example</h3>
+                        <pre class="code-block"><code id="drawerCode"></code></pre>
+                    </div>  
+                </div>          
+            </div>
+        </aside>
+
+        <section id="tracker" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Course Progress Tracker</h2>
+                    <p>Check off topics as you finish them to track you learning progress.</p>
+                </div>
+                <div class="tracker-wrapper card">
+                    <div class="progress-bar-container">
+                        <div id="progressBar" class="progress-bar"></div>
+                    </div>
+                    <p id="progressText" class="progress-text">0 of 6 topics completed (0%)</p>
+                    <div class="checklist">
+                        <label class="checkbox-item"><input type="checkbox" class="topic-check"/> Variables, Data Types, & Operators</label>
+                        <label class="checkbox-item"><input type="checkbox" class="topic-check"/> Conditional Statements & Logic</label>
+                        <label class="checkbox-item"><input type="checkbox" class="topic-check"/> Loops & Iteration</label>
+                        <label class="checkbox-item"><input type="checkbox" class="topic-check"/> Functions & Scope</label>
+                        <label class="checkbox-item"><input type="checkbox" class="topic-check"/> DOM Manipulation & Event Handling</label>
+                        <label class="checkbox-item"><input type="checkbox" class="topic-check"/> Arrays & Objects</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz" class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Concept Check Quiz</h2>
+                    <p>Test your knowledge with three quick questions</p>
+                </div>
+                <div class="quiz-container card">
+                    <div id="quizContent"></div>
+                    <button id="submitQuizBtn" class="btn btn-primary">Submit Answers</button>
+                    <div id="quizResult" class="output-box hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="feedback" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Feedback & Q&A</h2>
+                    <p>Have questions or comments? Send a message</p>
+                </div>
+                <div class="form-card card">
+                    <form id="feedbackForm" novalidate>
+                        <div class="form-group">
+                            <label for="userName">Full Name</label>
+                            <input type="text" id="userName" placeholder="Your full name" required />
+                            <small class="error-text" id="nameError"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="userEmail">Email Address</label>
+                            <input type="email" id="userEmail" placeholder="yourname@gmail.com" required />
+                            <small class="error-text" id="nameError"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="userMessage">Your message</label>
+                            <textarea id="userMessage" rows="4" placeholder="Ask a question or give a feedback..." required></textarea>
+                            <small class="error-text" id="nameError"></small>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Feedback</button>
+                        <div id="formSuccessBadge" class="success-badge hidden">Message submitted successfully</div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 Cebu Tech BSIT. All rights reserved.</p>
+            <p>Created by <strong> Charmaine Rianne Q. Bordario</strong></p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
