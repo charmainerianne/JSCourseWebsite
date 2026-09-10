@@ -5,9 +5,9 @@ import {initFeedbackForm} from "./modules/form.js";
 import {initObjectivesDrawer} from "./modules/objectivesDrawer.js";
 
 document.addEventListener("DOMContentLoaded", () => {
-    initThemeToggle();
-    initTracker();
-    initQuiz();
-    initFeedbackForm();
-    initObjectivesDrawer();
+    try { initThemeToggle(); } catch (e) { console.error("Theme toggle error:", e); }
+    try { initObjectivesDrawer(); } catch (e) { console.error("Drawer error:", e); }
+    try { initQuiz(); } catch (e) { console.error("Quiz error:", e); }
+    try { initTracker(); } catch (e) { console.error("Tracker error:", e); }
+    try { initFeedbackForm(); } catch (e) { console.error("Feedback error:", e); }
 });

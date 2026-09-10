@@ -94,6 +94,7 @@
                 <button id="closeDrawerBtn" class="drawer-close-btn" type="button" aria-label="Close details">&times;</button>
                 <span class="drawer-tag" id="drawerTag">Objective</span>
             </div>
+
             <div class="drawer-body">
                 <div class="drawer-content-grid">
                     <div class="drawer-left-pane">
@@ -170,12 +171,12 @@
                         <div class="form-group">
                             <label for="userEmail">Email Address</label>
                             <input type="email" id="userEmail" placeholder="yourname@gmail.com" required />
-                            <small class="error-text" id="nameError"></small>
+                            <small class="error-text" id="emailError"></small>
                         </div>
                         <div class="form-group">
                             <label for="userMessage">Your message</label>
                             <textarea id="userMessage" rows="4" placeholder="Ask a question or give a feedback..." required></textarea>
-                            <small class="error-text" id="nameError"></small>
+                            <small class="error-text" id="messageError"></small>
                         </div>
                         <button type="submit" class="btn btn-primary">Send Feedback</button>
                         <div id="formSuccessBadge" class="success-badge hidden">Message submitted successfully</div>
@@ -188,10 +189,13 @@
     <footer class="footer">
         <div class="container footer-content">
             <p>&copy; 2026 Cebu Tech BSIT. All rights reserved.</p>
-            <p>Created by <strong> Charmaine Rianne Q. Bordario</strong></p>
         </div>
     </footer>
 
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
     <script type="module" src="js/app.js"></script>
+
 </body>
 </html>

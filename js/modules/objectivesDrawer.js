@@ -14,7 +14,7 @@ const objectivesData = {
             title: "Core Mechanics",
             subsections: [
                 {
-                    headng: "Variable Declarations",
+                    heading: "Variable Declarations",
                     items: [
                         { label: "const", detail: "Block-scoped declaration for identifiers that cannot be reassigned. Note: Properties of a const object or array can still be mutated."},
                         { label: "let", detail: "Block-scoped declaration for variables whose values will change over time (e.g., loop counters, reassigned flags)."},
@@ -359,7 +359,8 @@ export function initObjectivesDrawer() {
                 const ul = document.createElement("ul");
                 ul.className = "drawer-sublist";
 
-                sub.items.forEach(item => {
+                const listItems = sub.items || sub.item || [];
+                listItems.forEach(item => {
                     const li = document.createElement("li");
                     li.innerHTML = `<strong>${item.label}:</strong> ${item.detail}`;
                     ul.appendChild(li);

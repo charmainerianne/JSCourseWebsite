@@ -1,3 +1,5 @@
+import { saveFeedbackMessage } from "../firebase.js";
+
 export function initFeedbackForm() {
     const feedbackForm = document.getElementById("feedbackForm");
     const userName = document.getElementById("userName");
@@ -7,34 +9,64 @@ export function initFeedbackForm() {
 
     if (!feedbackForm) return;
 
-    feedbackForm.addEventListener("submit", (e) => {
+    feedbackForm.addEventListener("submit", async (e) => {
         e.preventDefault();
 
         let isValid = true;
-        document.getElementById("nameError").textContent = "";
-        document.getElementById("emailError").textContent = "";
-        document.getElementById("messageError").textContent = "";
-        formSuccessBadge.classList.add("hidden");
+        const nameError = document.getElementById("nameError");
+        const emailError = document.getElementById("emailError");
+        const messageError = document.getElementById("messageError");
 
-        if (userName.value.trim() === "") {
-            document.getElementById("nameError").textContent = "Enter your name.";
+        if (nameError) nameError.textContent = "";
+        if (emailError) emailError.textContent = "";
+        if (messageError) messageError.textContent = "";
+        if (formSuccessBadge) formSuccessBadge.classList.add("hidden");
+
+        const nameVal = userName.value.trim();
+        const emailVal = userEmail.value.trim();
+        const messageVal = userMessage.value.trim();
+
+        if (nameVal === "") {
+            if (nameError) nameError.textContent = "Enter your name.";
             isValid = false;
         }
 
         const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
-        if (!userEmail.value.match(emailPattern)) {
-            document.getElementById("emailError").textContent = "Enter a valid email.";
+        if (!emailVal.match(emailPattern)) {
+            if (emailError) emailError.textContent = "Enter a valid email.";
             isValid = false;
         }
 
-        if (userMessage.value.trim().length < 5) {
-            document.getElementById("messageError").textContent = "Message must be at least 5 characters.";
+        if (messageVal.length < 5) {
+            if (messageError) messageError.textContent = "Message must be at least 5 characters.";
             isValid = false;
         }
 
         if (isValid) {
-            formSuccessBadge.classList.remove("hidden");
-            feedbackForm.reset();
+            const submitBtn = feedbackForm.querySelector("button[type='submit']");
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = "Sending...";
+            }
+
+            const result = await saveFeedbackMessage(nameVal, emailVal, messageVal);
+
+            if (result.success) {
+                if (formSuccessBadge) {
+                    formSuccessBadge.textContent = "Message saved to database.";
+                    formSuccessBadge.classList.remove("hidden");
+                }
+                feedbackForm.reset();
+            } else {
+                if (nameError) {
+                    nameError.textContent = "Failed to send message. Please check database permissions.";
+                }
+            }
+
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent ="send Feedback";
+            }
         }
     });
 }
