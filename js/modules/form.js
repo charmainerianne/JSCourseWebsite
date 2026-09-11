@@ -53,7 +53,7 @@ export function initFeedbackForm() {
 
             if (result.success) {
                 if (formSuccessBadge) {
-                    formSuccessBadge.textContent = "Message saved to database.";
+                    formSuccessBadge.textContent = "Message sent successfully.";
                     formSuccessBadge.classList.remove("hidden");
                 }
                 feedbackForm.reset();
