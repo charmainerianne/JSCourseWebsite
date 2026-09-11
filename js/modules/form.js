@@ -59,13 +59,14 @@ export function initFeedbackForm() {
                 feedbackForm.reset();
             } else {
                 if (nameError) {
-                    nameError.textContent = "Failed to send message. Please check database permissions.";
+                    nameError.textContent = `Error: ${result.error || "Failed to send message. Please check database permissions."}`;
                 }
+                console.error("Submission failed details:", result);
             }
 
             if (submitBtn) {
                 submitBtn.disabled = false;
-                submitBtn.textContent ="send Feedback";
+                submitBtn.textContent ="Send Feedback";
             }
         }
     });

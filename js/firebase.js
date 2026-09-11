@@ -1,23 +1,26 @@
 const firebaseConfig = {
-  apiKey: "AIzaSyDw1Bbg-1x1fF8MaB2yaDQDJ1XyL8AZX1s",
-  authDomain: "jscourseweb.firebaseapp.com",
-  projectId: "jscourseweb",
-  storageBucket: "jscourseweb.firebasestorage.app",
-  messagingSenderId: "1022227683862",
-  appId: "1:1022227683862:web:22c5084253e9444d8bf337"
+  apiKey: "AIzaSyC0kNZDT7pvEhcGObTsT_HJDyV8fPEGZKw",
+  authDomain: "jscourse-47241.firebaseapp.com",
+  projectId: "jscourse-47241",
+  storageBucket: "jscourse-47241.firebasestorage.app",
+  messagingSenderId: "761691544252",
+  appId: "1:761691544252:web:7515676f4ea8d7fdb24eb9"
 };
 
 const fb = typeof window !== "undefined" ? window.firebase : undefined;
 let dbInstance = null;
 
-if (fb && firebaseConfig.apiKey && firebaseConfig.apiKey !== "AIzaSyDw1Bbg-1x1fF8MaB2yaDQDJ1XyL8AZX1s") {
+if (!fb) {
+    console.error("[Firebase] CDN scripts not loaded.");
+} else {
     try {
-        if (!fb.apps || !fb.apps.length) {
+        if (!fb.apps.length) {
             fb.initializeApp(firebaseConfig);
         }
         dbInstance = fb.firestore();
+        console.log("[Firebase] SUCCESS: Firestore is initialized and ready!");
     } catch (err) {
-        console.warn("[Firebase] Initialization noticce:", err.message);
+        console.error("[Firebase] Failed to initialize:", err);
     }
 }
 
@@ -39,6 +42,6 @@ export async function saveFeedbackMessage(name, email, message) {
         return { success: true, id: docRef.id};
     } catch (error) {
         console.error("Error saving to Firestore:", error);
-        return { success: false, error };
+        return { success: false, error: error.message };
     }
 }
