@@ -1,6 +1,6 @@
-import { saveFeedbackMessage } from "../firebase.js";
+// FEEDBACK & Q&A FORM (CONNECTED TO SUPABASE)
 
-export function initFeedbackForm() {
+export function initFeedbackForm(supabaseService) {
     const feedbackForm = document.getElementById("feedbackForm");
     const userName = document.getElementById("userName");
     const userEmail = document.getElementById("userEmail");
@@ -49,24 +49,21 @@ export function initFeedbackForm() {
                 submitBtn.textContent = "Sending...";
             }
 
-            const result = await saveFeedbackMessage(nameVal, emailVal, messageVal);
+            const result = await supabaseService.submitFeedback(nameVal, emailVal, messageVal);
 
             if (result.success) {
                 if (formSuccessBadge) {
-                    formSuccessBadge.textContent = "Message sent successfully.";
+                    formSuccessBadge.textContent = "Feedback saved to Supabase successfully!";
                     formSuccessBadge.classList.remove("hidden");
                 }
                 feedbackForm.reset();
-            } else {
-                if (nameError) {
-                    nameError.textContent = `Error: ${result.error || "Failed to send message. Please check database permissions."}`;
-                }
-                console.error("Submission failed details:", result);
+            } else if (nameError) {
+                nameError.textContent = `Error: ${result.error || "Could not send feedback."}`;
             }
 
             if (submitBtn) {
                 submitBtn.disabled = false;
-                submitBtn.textContent ="Send Feedback";
+                submitBtn.textContent = "Send Feedback";
             }
         }
     });

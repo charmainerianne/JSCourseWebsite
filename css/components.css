@@ -146,7 +146,7 @@ input:focus, textarea:focus {
 }
 
 .hidden {
-    display: none;
+    display: none !important;
 }
 
 .progress-bar-container {
@@ -444,5 +444,380 @@ input:focus, textarea:focus {
     }
     .drawer-right-pane {
         height: 350px;
+    }
+}
+
+/* ACTIVITY 2 LMS COMPONENTS (HUD, SIDEBAR, VIDEO PLAYER, CHARACTERS, MODAL) */
+
+.hud-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 50px;
+    background-color: var(--bg-alt);
+    border: 1px solid var(--border-color, #c8e6c9);
+    font-size: 0.9rem;
+    color: var(--text-main);
+}
+
+.hud-avatar {
+    font-size: 1.2rem;
+    padding: 0.25rem 0.65rem;
+}
+
+.user-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.btn-sm {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+}
+
+.btn-completed {
+    background-color: #4caf50;
+    opacity: 0.85;
+    cursor: default;
+}
+
+/* Left Sidebar Lesson Cards */
+.sidebar-header h3 {
+    color: var(--primary);
+    margin-bottom: 0.65rem;
+}
+
+.sidebar-lesson-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: 0.75rem;
+}
+
+.sidebar-lesson-btn {
+    width: 100%;
+    text-align: left;
+    background-color: var(--bg-alt);
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    padding: 0.85rem;
+    cursor: pointer;
+    color: var(--text-main);
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+.sidebar-lesson-btn:hover {
+    border-color: var(--primary);
+}
+
+.sidebar-lesson-btn.active {
+    background-color: var(--bg-surface);
+    border-color: var(--primary);
+    box-shadow: 0 3px 10px rgba(46, 125, 50, 0.18);
+}
+
+.sidebar-lesson-btn.completed .sidebar-lesson-num {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+.sidebar-lesson-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.35rem;
+}
+
+.sidebar-lesson-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background-color: var(--bg-surface);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+
+.sidebar-difficulty-pill {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.15rem 0.55rem;
+    border-radius: 50px;
+}
+
+.sidebar-lesson-title {
+    font-weight: 600;
+    font-size: 0.92rem;
+    margin-bottom: 0.25rem;
+}
+
+.sidebar-lesson-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text-muted, #555555);
+}
+
+/* Main Lesson Stage & Pace Timer */
+.lesson-stage-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+}
+
+.lesson-stage-header h1 {
+    font-size: 1.65rem;
+    margin: 0.4rem 0 0.25rem;
+}
+
+.lesson-subtitle {
+    color: var(--text-muted, #555555);
+    font-size: 0.95rem;
+}
+
+.pace-timer-box {
+    background-color: var(--bg-alt);
+    border: 1px solid var(--border-color, #c8e6c9);
+    border-radius: var(--radius);
+    padding: 0.75rem 1.1rem;
+    text-align: right;
+    min-width: 210px;
+}
+
+.pace-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--text-muted, #555555);
+}
+
+.pace-clock {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.pace-status {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.pace-status.bonus-active {
+    color: #2e7d32;
+}
+
+.pace-status.bonus-expired {
+    color: #f57f17;
+}
+
+/* Responsive 16:9 YouTube Container */
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background-color: #000000;
+    margin-bottom: 1rem;
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.lesson-note-box {
+    padding: 0.85rem 1rem;
+    background-color: var(--bg-alt);
+    border-left: 4px solid var(--primary);
+    border-radius: 6px;
+    font-size: 0.92rem;
+    margin-bottom: 1rem;
+}
+
+.lesson-action-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-color, #c8e6c9);
+}
+
+.reward-preview-text {
+    font-size: 0.9rem;
+    color: var(--text-main);
+}
+
+/* Gizmo Character Trophy Shelf */
+.section-header-inline {
+    margin-bottom: 1.25rem;
+}
+
+.section-header-inline h2 {
+    color: var(--primary);
+    font-size: 1.35rem;
+}
+
+.section-header-inline p {
+    color: var(--text-muted, #555555);
+    font-size: 0.9rem;
+}
+
+.character-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+}
+
+.character-card {
+    border: 1px solid var(--border-color, #c8e6c9);
+    border-radius: var(--radius);
+    padding: 1rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    transition: var(--transition);
+}
+
+.character-card .char-emoji {
+    font-size: 2.2rem;
+}
+
+.character-card small {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.character-card.locked-character {
+    opacity: 0.45;
+    filter: grayscale(100%);
+}
+
+/* Supabase Auth Modal */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+    padding: 1rem;
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+.modal-card {
+    width: 100%;
+    max-width: 420px;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.btn-google {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background-color: #ffffff;
+    color: #212121;
+    border: 1px solid #dadce0;
+}
+
+.btn-google:hover {
+    background-color: #f8f9fa;
+}
+
+.modal-divider {
+    text-align: center;
+    margin: 1rem 0;
+    position: relative;
+    font-size: 0.8rem;
+    color: var(--text-muted, #555555);
+}
+
+.modal-switch-text {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.88rem;
+}
+
+.link-btn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* Floating Toast Notifications */
+.toast-container {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    z-index: 4000;
+}
+
+.toast-banner {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    border-left: 5px solid var(--primary);
+    padding: 0.85rem 1.2rem;
+    border-radius: var(--radius);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    font-weight: 600;
+    font-size: 0.9rem;
+    animation: slideInToast 0.25s ease-out;
+}
+
+.toast-award {
+    border-left-color: #ffb300;
+}
+
+.toast-streak {
+    border-left-color: #ff5722;
+}
+
+@keyframes slideInToast {
+    from {
+        transform: translateX(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
     }
 }
