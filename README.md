@@ -26,6 +26,17 @@ Open [JSBasics on localhost](http://127.0.0.1:8000/).
 - Signed-in learners can earn XP, build streaks, unlock animated companions, and download a personalized certificate after completing all six modules.
 - Accounts support email or Google sign-in. Learners can edit their profile and reset their password with an email code.
 
+## Required JavaScript topics and implementation
+
+| Required topic | Where it appears in JSBasics |
+| --- | --- |
+| Arrays | Module 05 covers indexing, `map()`, and `filter()`. |
+| Objects | Module 05 covers properties, destructuring, and spread. |
+| Functions | Module 04 covers parameters, return values, and closures. |
+| Factory | In the app, `createCharacterByKey()` creates a companion by ID. [Companion factory](js/factories/conditionalFactories.js) |
+| JavaScript basics / variables | Module 01 covers `let`, `const`, data types, and operators. |
+| Singleton Pattern | In the app, `CourseState.getInstance()` returns the shared state. [Course services](js/services/courseServices.js) |
+
 ## Important Notes
 
 - On Windows, you can use `py` in place of `python` if needed.
