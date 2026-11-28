@@ -1,6 +1,6 @@
-# JSCourseWebsite
+# JSBasics
 
-JSCourseWebsite is a beginner JavaScript course built with HTML, CSS, and JavaScript modules. Each lesson combines written explanations, working code examples, a video, and an exercise. Guests can study and practice. Signing in saves progress and unlocks rewards.
+JSBasics is a beginner JavaScript course built with HTML, CSS, and JavaScript modules. Each lesson combines written explanations, working code examples, a video, and an exercise. Guests can study and practice. Signing in saves progress and unlocks rewards.
 
 ## How to Run
 
@@ -10,7 +10,7 @@ Open a terminal in the project folder and start a static server with Python 3.
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [JSCourseWebsite on localhost](http://127.0.0.1:8000/).
+Open [JSBasics on localhost](http://127.0.0.1:8000/).
 
 ## Course and features
 
