@@ -1,10 +1,8 @@
-import { createConfiguredSupabaseFactory } from "../factories/advancedFactories.js";
-import { LearnerModel } from "../factories/coreFactories.js";
-import { createStreakReward } from "../factories/conditionalFactories.js";
+import { apiClient } from "./apiClient.js";
+import { LearnerModel } from "../factories/coreFactories.js?v=editable-profile";
+import { createStreakReward } from "../factories/conditionalFactories.js?v=public-lessons";
 
-// SUPABASE AUTH, STREAK, GAMIFICATION & FEEDBACK SERVICE
-
-const GUEST_STORAGE_KEY = "jsbasics_guest_state";
+// SUPABASE AUTH, STREAK, GAME, & FEEDBACK SERVICE
 
 function getTodayDateString() {
     const now = new Date();
@@ -19,64 +17,128 @@ function getYesterdayDateString() {
     return new Date(now.getTime() - offsetMs).toISOString().split("T")[0];
 }
 
+const avatarBucket = "jsbasics-avatars";
+
+function ownsAvatarPath(userId, path) {
+    if (typeof path !== "string" || !path.startsWith(userId + "/")) return false;
+    return /^[a-f0-9-]{36}\.jpg$/.test(path.slice(userId.length + 1));
+}
+
 export function createSupabaseService(config) {
-    // Factory with Configuration
-    const client = createConfiguredSupabaseFactory(config);
-
-    function loadGuestState() {
-        try {
-            const raw = localStorage.getItem(GUEST_STORAGE_KEY);
-            if (raw) return JSON.parse(raw);
-        } catch (err) {
-            console.warn("Could not read guest state:", err);
-        }
-        return {
-            points: 0,
-            streak_count: 1,
-            last_login_date: getTodayDateString(),
-            unlocked_characters: ["starter_bot"],
-            completed_lessons: []
-        };
-    }
-
-    function saveGuestState(state) {
-        try {
-            localStorage.setItem(GUEST_STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {
-            console.warn("Could not save guest state:", err);
-        }
-    }
+    let client = null;
 
     return {
-        client,
+        connect() {
+            client ??= apiClient.connect(config);
+            return Boolean(client);
+        },
 
         // EMAIL & PASSWORD SIGN UP
-        async signUpWithEmail(email, password, fullName) {
+        async signUpWithEmail(email, password, fullName, username) {
             if (!client) return { success: false, error: "Supabase keys not configured yet." };
 
             const { data, error } = await client.auth.signUp({
                 email,
                 password,
                 options: {
-                    data: { full_name: fullName }
+                    data: { full_name: fullName, username },
+                    emailRedirectTo: config.redirectUrl
                 }
             });
 
-            if (error) return { success: false, error: error.message };
-            return { success: true, user: data.user };
+            if (error) {
+                const message = error.code === "unexpected_failure" && /database error/i.test(error.message)
+                    ? "Could not create the account. Try a different username."
+                    : error.message;
+                return { success: false, error: message };
+            }
+            return { success: true, needsConfirmation: !data.session };
         },
 
-        // EMAIL & PASSWORD LOGIN
+        async loadProfileAvatar(userId, path) {
+            if (!ownsAvatarPath(userId, path)) return null;
+            const { data, error } = await client.storage.from(avatarBucket).download(path);
+            if (error) throw error;
+            return data;
+        },
+
+        async updateLearnerProfile({ userId, fullName, image }) {
+            const { data: identity, error: identityError } = await client.auth.getUser();
+            if (identityError) throw identityError;
+            if (identity?.user?.id !== userId) throw new Error("Log in again before editing your profile.");
+
+            const changes = { jsbasics_display_name: fullName };
+            const previousPath = identity.user.user_metadata?.jsbasics_avatar_path;
+            const bucket = image ? client.storage.from(avatarBucket) : null;
+            let newPath;
+            if (bucket) {
+                newPath = userId + "/" + crypto.randomUUID() + ".jpg";
+                const { error } = await bucket.upload(newPath, image, { contentType: "image/jpeg" });
+                if (error) throw error;
+                changes.jsbasics_avatar_path = newPath;
+            }
+
+            try {
+                const { error } = await client.auth.updateUser({ data: changes });
+                if (error) throw error;
+            } catch (error) {
+                if (bucket) await bucket.remove([newPath]).catch(() => {});
+                throw error;
+            }
+
+            if (bucket && ownsAvatarPath(userId, previousPath)) {
+                await bucket.remove([previousPath]).catch(() => {});
+            }
+        },
+
+        async getUsername() {
+            const { data, error } = await client.rpc("jsbasics_my_username");
+            if (error) throw error;
+            return data;
+        },
+
+        async claimUsername(username) {
+            const { data, error } = await client.rpc("jsbasics_claim_username", { requested: username });
+            if (error) throw error;
+            return data;
+        },
+
         async signInWithEmail(email, password) {
-            if (!client) return { success: false, error: "Supabase keys not configured yet." };
+            if (!client) return { success: false, error: "The account service is unavailable." };
+            const { error } = await client.auth.signInWithPassword({ email, password });
+            return error ? { success: false, error: error.message } : { success: true };
+        },
 
-            const { data, error } = await client.auth.signInWithPassword({
-                email,
-                password
-            });
+        async sendRecoveryCode(email) {
+            const { error } = await client.auth.resetPasswordForEmail(email);
+            if (error?.code === "user_not_found") return { success: true };
+            return error ? { success: false, error: error.message } : { success: true };
+        },
 
+        async verifyRecoveryCode(email, token) {
+            const { data, error } = await client.auth.verifyOtp({ email, token, type: "recovery" });
+            if (error || !data?.session?.user?.id) {
+                return { success: false, error: "That code could not be verified. Check it or request a new code." };
+            }
+            return { success: true, userId: data.session.user.id };
+        },
+
+        async resetPassword(verifiedUserId, password) {
+            const { data: identity, error: identityError } = await client.auth.getUser();
+            if (!verifiedUserId || identityError || identity?.user?.id !== verifiedUserId) {
+                return { success: false, error: "Your recovery session has expired. Request a new code." };
+            }
+            const { error } = await client.auth.updateUser({ password });
             if (error) return { success: false, error: error.message };
-            return { success: true, user: data.user };
+            return { success: true };
+        },
+
+        async closeRecoverySession(verifiedUserId) {
+            const { data, error: sessionError } = await client.auth.getSession();
+            if (sessionError) throw sessionError;
+            if (data?.session?.user?.id !== verifiedUserId) return;
+            const { error } = await client.auth.signOut({ scope: "local" });
+            if (error) throw error;
         },
 
         // GOOGLE OAUTH LOGIN / SIGN UP
@@ -97,7 +159,8 @@ export function createSupabaseService(config) {
         // LOGOUT
         async signOut() {
             if (!client) return;
-            await client.auth.signOut();
+            const { error } = await client.auth.signOut();
+            if (error) throw error;
         },
 
         // AUTH STATE LISTENER
@@ -115,93 +178,75 @@ export function createSupabaseService(config) {
 
             // Check if Supabase is configured and a user is signed in
             if (client) {
-                const { data: sessionData } = await client.auth.getSession();
+                const { data: sessionData, error: sessionError } = await client.auth.getSession();
+                if (sessionError) throw sessionError;
                 const authUser = sessionData?.session?.user;
 
                 if (authUser) {
-                    let { data: profile, error } = await client
-                        .from("profiles")
-                        .select("*")
-                        .eq("id", authUser.id)
-                        .single();
-
-                    let streakReward = null;
-
-                    // Create profile row on first ever login
-                    if (error || !profile) {
-                        streakReward = createStreakReward(1);
-                        const newProfile = {
-                            id: authUser.id,
-                            email: authUser.email,
-                            full_name: authUser.user_metadata?.full_name || authUser.email.split("@")[0],
-                            points: streakReward.bonusXP,
-                            streak_count: 1,
-                            last_login_date: today,
-                            unlocked_characters: ["starter_bot"]
-                        };
-
-                        const { data: inserted } = await client
+                    try {
+                        let { data: profile, error: readError } = await client
                             .from("profiles")
-                            .insert(newProfile)
-                            .select()
-                            .single();
-
-                        profile = inserted || newProfile;
-                    } else if (profile.last_login_date !== today) {
-                        // Calculate day streak
-                        const nextStreak = profile.last_login_date === yesterday
-                            ? (profile.streak_count || 0) + 1
-                            : 1;
-
-                        streakReward = createStreakReward(nextStreak);
-                        const updatedPoints = (profile.points || 0) + streakReward.bonusXP;
-
-                        const { data: updated } = await client
-                            .from("profiles")
-                            .update({
-                                streak_count: nextStreak,
-                                last_login_date: today,
-                                points: updatedPoints
-                            })
+                            .select("*")
                             .eq("id", authUser.id)
-                            .select()
-                            .single();
+                            .maybeSingle();
+                        if (readError) throw readError;
 
-                        if (updated) profile = updated;
+                        let streakReward = null;
+                        if (!profile) {
+                            streakReward = createStreakReward(1);
+                            const { data, error } = await client
+                                .from("profiles")
+                                .upsert({
+                                    id: authUser.id,
+                                    email: authUser.email,
+                                    full_name: authUser.user_metadata?.full_name || authUser.email?.split("@")[0] || "Learner",
+                                    points: streakReward.bonusXP,
+                                    streak_count: 1,
+                                    last_login_date: today,
+                                    unlocked_characters: []
+                                }, { onConflict: "id", ignoreDuplicates: true })
+                                .select()
+                                .maybeSingle();
+                            if (error) throw error;
+                            if (!data) {
+                                const existing = await client.from("profiles").select("*").eq("id", authUser.id).single();
+                                if (existing.error) throw existing.error;
+                                profile = existing.data;
+                                streakReward = null;
+                            } else {
+                                profile = data;
+                            }
+                        } else if (profile.last_login_date !== today) {
+                            const nextStreak = profile.last_login_date === yesterday ? (profile.streak_count || 0) + 1 : 1;
+                            streakReward = createStreakReward(nextStreak);
+                            const { data, error } = await client
+                                .from("profiles")
+                                .update({
+                                    streak_count: nextStreak,
+                                    last_login_date: today,
+                                    points: (profile.points || 0) + streakReward.bonusXP
+                                })
+                                .eq("id", authUser.id)
+                                .select()
+                                .single();
+                            if (error) throw error;
+                            profile = data;
+                        }
+
+                        return { learner: LearnerModel.fromSupabaseProfile(authUser, profile), streakReward };
+                    } catch (profileError) {
+                        return { learner: LearnerModel.fromSupabaseProfile(authUser), profileError };
                     }
-
-                    // Static Factory
-                    const learner = LearnerModel.fromSupabaseProfile(authUser, profile);
-                    return { learner, streakReward };
                 }
             }
 
-            // Guest Learner (stored locally in browser)
-            const guestState = loadGuestState();
-            let streakReward = null;
-
-            if (guestState.last_login_date !== today) {
-                guestState.streak_count = guestState.last_login_date === yesterday
-                    ? (guestState.streak_count || 0) + 1
-                    : 1;
-                streakReward = createStreakReward(guestState.streak_count);
-                guestState.points = (guestState.points || 0) + streakReward.bonusXP;
-                guestState.last_login_date = today;
-                saveGuestState(guestState);
-            }
-
-            const guestLearner = LearnerModel.createGuest();
-            guestLearner.points = guestState.points;
-            guestLearner.streakCount = guestState.streak_count;
-            guestLearner.unlockedCharacters = guestState.unlocked_characters;
-
-            return { learner: guestLearner, streakReward };
+            return { learner: LearnerModel.createGuest(), streakReward: null };
         },
 
         // FETCH COMPLETED LESSON IDS
         async getCompletedLessonIds(userId) {
             if (!client || userId === "guest") {
-                return loadGuestState().completed_lessons || [];
+                return [];
             }
 
             const { data, error } = await client
@@ -209,27 +254,24 @@ export function createSupabaseService(config) {
                 .select("lesson_id")
                 .eq("user_id", userId);
 
-            if (error || !data) return [];
+            if (error) throw error;
             return data.map((row) => row.lesson_id);
         },
 
-        // RECORD COMPLETED LESSON, XP POINTS & GIZMO CHARACTER UNLOCK
+        // Record completion and update rewards.
         async recordLessonCompletion({ userId, lessonId, earnedPoints, finishedEarly, newCharacterId }) {
             if (!client || userId === "guest") {
-                const state = loadGuestState();
-                if (!state.completed_lessons.includes(lessonId)) {
-                    state.completed_lessons.push(lessonId);
-                    state.points += earnedPoints;
-                }
-                if (newCharacterId && !state.unlocked_characters.includes(newCharacterId)) {
-                    state.unlocked_characters.push(newCharacterId);
-                }
-                saveGuestState(state);
-                return state;
+                throw new Error("Log in or sign up to save progress.");
             }
 
-            // Insert lesson completion (ignore duplicate if already done)
-            const { error: insertErr } = await client
+            const { data: profile, error: profileError } = await client
+                .from("profiles")
+                .select("points, unlocked_characters")
+                .eq("id", userId)
+                .single();
+            if (profileError) throw profileError;
+
+            const { error: insertError } = await client
                 .from("completed_lessons")
                 .insert({
                     user_id: userId,
@@ -237,35 +279,21 @@ export function createSupabaseService(config) {
                     earned_points: earnedPoints,
                     finished_early: finishedEarly
                 });
+            if (insertError) throw insertError;
 
-            const { data: profile } = await client
-                .from("profiles")
-                .select("*")
-                .eq("id", userId)
-                .single();
-
-            if (!profile) return null;
-
-            const currentChars = Array.isArray(profile.unlocked_characters)
-                ? [...profile.unlocked_characters]
-                : ["starter_bot"];
-
-            if (newCharacterId && !currentChars.includes(newCharacterId)) {
-                currentChars.push(newCharacterId);
-            }
-
-            const addedPoints = insertErr ? 0 : earnedPoints;
-            const { data: updatedProfile } = await client
+            const unlocked = new Set(profile.unlocked_characters ?? []);
+            if (newCharacterId) unlocked.add(newCharacterId);
+            const { data: updatedProfile, error: updateError } = await client
                 .from("profiles")
                 .update({
-                    points: (profile.points || 0) + addedPoints,
-                    unlocked_characters: currentChars
+                    points: (profile.points ?? 0) + earnedPoints,
+                    unlocked_characters: [...unlocked]
                 })
                 .eq("id", userId)
                 .select()
                 .single();
-
-            return updatedProfile;
+            if (updateError) throw updateError;
+            return { ...updatedProfile, earned_points: earnedPoints };
         },
 
         // SUBMIT FEEDBACK FORM TO SUPABASE

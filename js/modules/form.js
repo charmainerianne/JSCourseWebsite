@@ -1,5 +1,4 @@
 // FEEDBACK & Q&A FORM (CONNECTED TO SUPABASE)
-
 export function initFeedbackForm(supabaseService) {
     const feedbackForm = document.getElementById("feedbackForm");
     const userName = document.getElementById("userName");
@@ -31,8 +30,7 @@ export function initFeedbackForm(supabaseService) {
             isValid = false;
         }
 
-        const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
-        if (!emailVal.match(emailPattern)) {
+        if (!userEmail.validity.valid) {
             if (emailError) emailError.textContent = "Enter a valid email.";
             isValid = false;
         }

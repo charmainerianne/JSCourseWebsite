@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JSBasics Lessons</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/jsbasics-favicon.svg">
+    <link rel="stylesheet" href="css/base.css?v=blue-yellow">
+    <link rel="stylesheet" href="css/layout.css?v=js-mark">
+    <link rel="stylesheet" href="css/components.css?v=lesson-columns">
+    <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a class="nav-logo" href="index.html"><img class="brand-icon" src="assets/icons/jsbasics-mark.svg" width="120" height="108" alt="">JSBasics</a>
+            <details class="public-menu">
+                <summary>Lessons</summary>
+                <nav class="lesson-dropdown" aria-label="Lessons">
+                    <a href="lessons.html#variables">Variables, Data Types &amp; Operators</a>
+                    <a href="lessons.html#conditionals">Conditionals &amp; Logic</a>
+                    <a href="lessons.html#loops">Loops &amp; Iteration</a>
+                    <a href="lessons.html#functions">Functions &amp; Scope</a>
+                    <a href="lessons.html#arrays">Arrays &amp; Objects</a>
+                    <a href="lessons.html#dom">DOM &amp; Event Handling</a>
+                </nav>
+            </details>
+            <a href="index.html?account=login">Log in / Sign up</a>
+        </div>
+    </header>
+    <main class="course-workspace">
+        <div class="lms-main-content public-lesson-content">
+            <article id="variables" class="card lesson-stage-card">
+                <header class="lesson-stage-header">
+                    <span class="badge">Module 01</span>
+                    <h2>Variables, Data Types &amp; Operators</h2>
+                </header>
+                <div class="lesson-columns">
+                    <section class="lesson-section lesson-reading">
+                        <h2>Read a Lesson</h2>
+                        <div class="lesson-copy">
+                            <section>
+                                <h3>Declare and update values</h3>
+                                <p>A variable gives a value a name. Use const when the binding will stay the same, such as a bonus amount. Use let when it will be reassigned, such as a score that changes after an exercise. The first assignment is called initialization. If you write let score; without a value, score starts as undefined.</p>
+                            </section>
+                            <section>
+                                <h3>Recognize common data types</h3>
+                                <p>Numbers represent numeric values, strings represent text, and booleans are true or false. Undefined often means a value has not been assigned. Null is a value you can use to explicitly represent no result. The typeof operator gives you a type name as a string. For example, typeof 3 is the string 'number', and typeof '3' is 'string'.</p>
+                            </section>
+                            <section>
+                                <h3>Do arithmetic and compare values</h3>
+                                <p>Use +, -, *, and / for arithmetic. The % operator gives the remainder, so 11 % 4 is 3. Multiplication and division happen before addition and subtraction. Parentheses make your intended order explicit. Use === to check equal value and type, !== to check strict inequality, and operators such as &gt;= to compare numbers.</p>
+                            </section>
+                            <section>
+                                <h3>Watch for strings in calculations</h3>
+                                <p>The + operator can add numbers or join strings. If an input gives you text, convert it with Number() before doing arithmetic. Number() returns NaN for text it cannot convert to a number.</p>
+                                <div class="code-example"><span>JavaScript</span><pre tabindex="0"><code>const input = "6";
+console.log(input + 2);         // "62"
+console.log(Number(input) + 2); // 8</code></pre></div>
+                            </section>
+                            <section>
+                                <h3>Follow the score example</h3>
+                                <p>The example starts with a score of 5, adds the bonus of 2, and assigns the result back to score. The final comparison is false because bonus is a number and '2' is text. Remember that const prevents reassignment of a binding. An object stored in a const variable can still have its properties changed.</p>
+                            </section>
+                        </div>
+                        <h3 class="lesson-example-title">Worked example</h3>
+                        <div class="code-example"><span>JavaScript</span><pre tabindex="0"><code>const bonus = 2;
+let score = 5;
+score = score + bonus;
+
+console.log(score);          // 7
+console.log(bonus === "2");   // false</code></pre></div>
+                    </section>
+                    <section class="lesson-section lesson-media">
+                        <h2>Lesson Video</h2>
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/W6NZfCO5SIk" title="Variables, Data Types &amp; Operators walkthrough" loading="lazy" allowfullscreen></iframe>
+                        </div>
+                    </section>
+                </div>
+                <section class="lesson-section practice">
+                    <h2>Lesson exercise</h2>
+                    <details class="public-exercise">
+                        <summary>Beginner exercise</summary>
+                        <ol>
+                            <li>
+                                <p>Which keyword declares a variable you plan to reassign?</p>
+                                <ul><li>const</li><li>let</li><li>return</li></ul>
+                                <details><summary>Show answer</summary><p><strong>let</strong>. let allows reassignment.</p></details>
+                            </li>
+                            <li>
+                                <p>What type is "5"?</p>
+                                <ul><li>number</li><li>boolean</li><li>string</li></ul>
+                                <details><summary>Show answer</summary><p><strong>string</strong>. Quotes make it a string.</p></details>
+                            </li>
+                            <li>
+                                <p>What is 4 + 3?</p>
+                                <ul><li>7</li><li>43</li><li>1</li></ul>
+                                <details><summary>Show answer</summary><p><strong>7</strong>. Both operands are numbers.</p></details>
+                            </li>
+                            <li>
+                                <p>Which value is a boolean?</p>
+                                <ul><li>"false"</li><li>false</li><li>0</li></ul>
+                                <details><summary>Show answer</summary><p><strong>false</strong>. false is one of the two boolean values.</p></details>
+                            </li>
+                            <li>
+                                <p>What does === compare?</p>
+                                <ul><li>Type only</li><li>Value after conversion</li><li>Value and type</li></ul>
+                                <details><summary>Show answer</summary><p><strong>Value and type</strong>. Strict equality does not convert types.</p></details>
+                            </li>
+                        </ol>
+                    </details>
+                    <details class="public-exercise">
+                        <summary>Intermediate exercise</summary>
+                        <ol>
+                            <li>
+                                <p>What does let points = 4; points += 3; leave in points?</p>
+                                <ul><li>4</li><li>43</li><li>7</li></ul>
+                                <details><summary>Show answer</summary><p><strong>7</strong>. The assignment adds 3 to the current number.</p></details>
+                            </li>
+                            <li>
+                                <p>What does 5 === "5" return?</p>
+                                <ul><li>false</li><li>true</li><li>undefined</li></ul>
+                                <details><summary>Show answer</summary><p><strong>false</strong>. The operands have different types.</p></details>
+                            </li>
+                            <li>
+                                <p>What does "2" + 3 return?</p>
+                                <ul><li>5</li><li>"23"</li><li>NaN</li></ul>
+                                <details><summary>Show answer</summary><p><strong>"23"</strong>. Adding to a string joins the values as text.</p></details>
+                            </li>
+                            <li>
+                                <p>What does typeof true return?</p>
+                                <ul><li>"true"</li><li>"number"</li><li>"boolean"</li></ul>
+                                <details><summary>Show answer</summary><p><strong>"boolean"</strong>. typeof returns the type name as a string.</p></details>
+                            </li>
+                            <li>
+                                <p>What is 11 % 4?</p>
+                                <ul><li>3</li><li>2</li><li>7</li></ul>
+                                <details><summary>Show answer</summary><p><strong>3</strong>. 11 divided by 4 leaves a remainder of 3.</p></details>
+                            </li>
+                        </ol>
+                    </details>
+                    <details class="public-exercise">
+                        <summary>Advanced exercise</summary>
+                        <ol>
+                            <li>
+                                <p>What happens if you reassign const total = 5?</p>
+                                <ul><li>A TypeError is thrown</li><li>The value changes</li><li>The assignment is ignored</li></ul>
+                                <details><summary>Show answer</summary><p><strong>A TypeError is thrown</strong>. A const binding cannot be reassigned.</p></details>
+                            </li>
+                            <li>
+                                <p>Can you change item.count after const item = { count: 1 }?</p>
+                                <ul><li>No</li><li>Yes</li><li>Only if item uses let</li></ul>
+                                <details><summary>Show answer</summary><p><strong>Yes</strong>. const holds the object reference steady. Its properties can still change.</p></details>
+                            </li>
+                            <li>
+                                <p>What does Number('6') + 2 return?</p>
+                                <ul><li>"62"</li><li>"8"</li><li>8</li></ul>
+                                <details><summary>Show answer</summary><p><strong>8</strong>. Number converts the string before addition.</p></details>
+                            </li>
+                            <li>
+                                <p>What is the result of 2 + 3 * 4?</p>
+                                <ul><li>14</li><li>20</li><li>24</li></ul>
+                                <details><summary>Show answer</summary><p><strong>14</strong>. Multiplication happens before addition.</p></details>
+                            </li>
+                            <li>
+                                <p>What is the value of let score; before assignment?</p>
+                                <ul><li>null</li><li>undefined</li><li>0</li></ul>
+                                <details><summary>Show answer</summary><p><strong>undefined</strong>. An uninitialized let binding receives undefined.</p></details>
+                            </li>
+                        </ol>
+                    </details>
+                </section>
+            </article>
+
+            <article id="conditionals" class="card lesson-stage-card">
+                <header class="lesson-stage-header">
+                    <span class="badge">Module 02</span>
+                    <h2>Conditionals &amp; Logic</h2>
+                </header>
+                <div class="lesson-columns">
+                    <section class="lesson-section lesson-reading">
+                        <h2>Read a Lesson</h2>
+                        <div class="lesson-copy">
+                            <section>
+                                <h3>Choose which block runs</h3>
+                                <p>An if statement evaluates a condition and runs its block when that condition is truthy. Use else if to test another condition and else for the fallback. JavaScript goes through the conditions in order and runs only the first matching block. Put more specific tests first when conditions overlap.</p>
+                            </section>
+                            <section>
+                                <h3>Combine or reverse conditions</h3>
+                                <p>Use &amp;&amp; when both checks must pass and || when either check is enough. The ! operator reverses a value's truthiness. In the example below, the discount applies to a member whose total is at least 50.</p>
+                                <div class="code-example"><span>JavaScript</span><pre tabindex="0"><code>const isMember = true;
+const total = 60;
+const getsDiscount = isMember &amp;&amp; total &gt;= 50;
+console.log(getsDiscount); // true</code></pre></div>
+                            </section>
+                            <section>
+                                <h3>Understand truthiness and defaults</h3>
+                                <p>Values such as false, 0, an empty string, null, and undefined are falsy. That matters when you use || as a fallback. The expression 0 || 10 returns 10, even if zero is a valid value. Use ?? when the fallback should apply only to null or undefined. The expression 0 ?? 10 keeps zero.</p>
+                            </section>
+                            <section>
+                                <h3>Use a ternary or switch when it fits</h3>
+                                <p>A ternary selects one of two values. For example, score &gt;= 60 ? 'Passed' : 'Try again' returns a message. A switch is useful when one expression has several exact matches, such as a menu command. Add break to stop a matched case from continuing into the next case. Use default when no case matches.</p>
+                            </section>
+                            <section>
+                                <h3>Trace the grade checks</h3>
+                                <p>With a score of 72, the first check fails and the second succeeds, so the code prints 'Passed'. A score of exactly 60 also passes because &gt;= includes equality. If the check for 60 came first, a score of 95 would print 'Passed' before the more specific check could run.</p>
+                            </section>
+                        </div>
+                        <h3 class="lesson-example-title">Worked example</h3>
+                        <div class="code-example"><span>JavaScript</span><pre tabindex="0"><code>const score = 72;
+
+if (score &gt;= 90) {
+    console.log("Excellent");
+} else if (score &gt;= 60) {
+    console.log("Passed");
+} else {
+    console.log("Try again");
+}</code></pre></div>
+                    </section>
+                    <section class="lesson-section lesson-media">
+                        <h2>Lesson Video</h2>
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/IsG4Xd6LlsM" title="Conditionals &amp; Logic walkthrough" loading="lazy" allowfullscreen></iframe>
+                        </div>
+                    </section>
+                </div>
+                <section class="lesson-section practice">
+                    <h2>Lesson exercise</h2>
+                    <details class="public-exercise">
+                        <summary>Beginner exercise</summary>
+                        <ol>
+                            <li>
+                                <p>Which block runs when an if condition is false and there is no else if?</p>
+                                <ul><li>if</li><li>else</li><li>Both blocks</li></ul>
+                                <details><summary>Show answer</summary><p><strong>else</strong>. else handles the fallback.</p></details>
+                            </li>
+                            <li>
+                                <p>What is 7 &gt; 3?</p>
+                                <ul><li>false</li><li>7</li><li>true</li></ul>
+                                <details><summary>Show answer</summary><p><strong>true</strong>. The comparison is true.</p></details>
+                            </li>
+                            <li>
+                                <p>Which operator means both conditions must be true?</p>
+                                <ul><li>&amp;&amp;</li><li>||</li><li>!</li></ul>
+                                <details><summary>Show answer</summary><p><strong>&amp;&amp;</strong>. &amp;&amp; is logical AND.</p></details>
+                            </li>
+                            <li>
+                                <p>Which operator reverses a boolean?</p>
+                                <ul><li>&amp;&amp;</li><li>!</li><li>===</li></ul>
+                                <details><summary>Show answer</summary><p><strong>!</strong>. ! negates a value.</p></details>
+                            </li>
+                            <li>
+                                <p>What does score &gt;= 60 check?</p>
+                                <ul><li>Score is higher than 60</li><li>Score is 60 or lower</li><li>Score is 60 or higher</li></ul>
+                                <details><summary>Show answer</summary><p><strong>Score is 60 or higher</strong>. &gt;= includes equality.</p></details>
+                            </li>
+                        </ol>
+                    </details>
+                    <details class="public-exercise">
+                        <summary>Intermediate exercise</summary>
+                        <ol>
+                            <li>
+                                <p>What is true &amp;&amp; false?</p>
+                                <ul><li>true</li><li>undefined</li><li>false</li></ul>
+                                <details><summary>Show answer</summary><p><strong>false</strong>. Both values must be true for AND.</p></details>
+                            </li>
+                            <li>
+                                <p>What is false || true?</p>
+                                <ul><li>true</li><li>false</li><li>null</li></ul>
+                                <details><summary>Show answer</summary><p><strong>true</strong>. OR succeeds if either value is true.</p></details>
+                            </li>
+                            <li>
+                                <p>What is age &gt;= 18 ? "Adult" : "Minor" when age is 17?</p>
+                                <ul><li>"Adult"</li><li>"Minor"</li><li>false</li></ul>
+                                <details><summary>Show answer</summary><p><strong>"Minor"</strong>. A ternary selects the expression after the colon when the test is false.</p></details>
+                            </li>
+                            <li>
+                                <p>If score is 95 and the first branch checks &gt;= 60, will a later else if &gt;= 90 run?</p>
+                                <ul><li>Yes</li><li>Only with strict equality</li><li>No</li></ul>
+                                <details><summary>Show answer</summary><p><strong>No</strong>. Only the first matching branch in the chain runs.</p></details>
+                            </li>
+                            <li>
+                                <p>What does default handle in a switch?</p>
+                                <ul><li>Cases with no match</li><li>The first matching case</li><li>Every matching case</li></ul>
+                                <details><summary>Show answer</summary><p><strong>Cases with no match</strong>. default is the fallback label.</p></details>
+                            </li>
+                        </ol>
+                    </details>
+                    <details class="public-exercise">
+                        <summary>Advanced exercise</summary>
+                        <ol>
+                            <li>
+                                <p>What is Boolean("")?</p>
+                                <ul><li>false</li><li>true</li><li>undefined</li></ul>
+                                <details><summary>Show answer</summary><p><strong>false</strong>. The empty string is falsy.</p></details>
+                            </li>
+                            <li>
+                                <p>What is 0 || 10?</p>
+                                <ul><li>0</li><li>10</li><li>true</li></ul>
+                                <details><summary>Show answer</summary><p><strong>10</strong>. OR returns the right operand when the left one is falsy.</p></details>
+                            </li>
+                            <li>
+                                <p>What is 0 ?? 10?</p>
+                                <ul><li>10</li><li>false</li><li>0</li></ul>
+                                <details><summary>Show answer</summary><p><strong>0</strong>. Nullish coalescing falls back only for null or undefined.</p></details>
+                            </li>
+                            <li>
+                                <p>Why is break often used in a switch case?</p>
+                                <ul><li>To prevent fall-through</li><li>To restart the switch</li><li>To force default to run</li></ul>
+                                <details><summary>Show answer</summary><p><strong>To prevent fall-through</strong>. break exits the switch.</p></details>
+                            </li>
+                            <li>
+                                <p>What does !(true || false) evaluate to?</p>
+                                <ul><li>true</li><li>false</li><li>undefined</li></ul>
+                                <details><summary>Show answer</summary><p><strong>false</strong>. The OR expression is true, then ! reverses it.</p></details>
+                            </li>
+                        </ol>
+                    </details>
+                </section>
+            </article>
+
+            <article id="loops" class="card lesson-stage-card">
+                <header class="lesson-stage-header">
+                    <span class="badge">Module 03</span>
+                    <h2>Loops &amp; Iteration</h2>
+                </header>
+                <div class="lesson-columns">
+                    <section class="lesson-section lesson-reading">
+                        <h2>Read a Lesson</h2>
+                        <div class="lesson-copy">
+                            <section>
+                                <h3>Pick a loop for the job</h3>
+                                <p>Use for...of to visit each value in an array. Use a for loop when you need an index or a counter. Use while when you want to keep going until a condition changes. A do...while loop checks its condition after the body, so the body runs at least once.</p>
+                            </section>
+                            <section>
+                                <h3>Read the parts of a for loop</h3>
+                                <p>A for loop starts with an initializer, checks its condition before each pass, and runs the update after each pass. Arrays start at index 0, so the last valid index is length - 1. Use i &lt; items.length to stop before you go past the last item.</p>
+                                <div class="code-example"><span>JavaScript</span><pre tabindex="0"><code>const items = ["Read", "Practice"];
+for (let i = 0; i &lt; items.length; i++) {
+    console.log(i, items[i]);
+}
+// 0 "Read"
+// 1 "Practice"</code></pre></div>
+                            </section>
+                            <section>
+                                <h3>Skip an item or exit early</h3>
+                                <p>Continue skips the rest of the current pass and goes to the next one. Break exits the nearest loop entirely. For example, a search can skip blank items with continue and use break once it finds its first match. In nested loops, the inner loop runs again for each outer pass.</p>
+                            </section>
+                            <section>
+                                <h3>Avoid loops that never stop</h3>
+                                <p>In a while loop, make sure the body can change the condition. A counter that never increases can leave a loop running indefinitely. Check the starting value, condition, and update together. Logging the first few values can help you spot an off-by-one error.</p>
+                            </section>
+                            <section>
+                                <h3>Trace a running total</h3>
+                                <p>In the example, total starts outside the loop so each pass can reuse it. After adding 2 it is 2, then 6 after adding 4, and finally 12 after adding 6. If total were reset inside the loop, the previous values would not be carried forward.</p>
+                            </section>
+                        </div>
+                        <h3 class="lesson-example-title">Worked example</h3>
+                        <div class="code-example"><span>JavaScript</span><pre tabindex="0"><code>const prices = [2, 4, 6];
+let total = 0;
+
+for (const price of prices) {
+    total += price;
+}
+
+console.log(total); // 12</code></pre></div>
+                    </section>
+                    <section class="lesson-section lesson-media">
+                        <h2>Lesson Video</h2>
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/s9wW2PpJsmQ" title="Loops &amp; Iteration walkthrough" loading="lazy" allowfullscreen></iframe>
+                        </div>
+                    </section>
+                </div>
+                <section class="lesson-section practice">
+                    <h2>Lesson exercise</h2>
+                    <details class="public-exercise">
+                        <summary>Beginner exercise</summary>
+                        <ol>
+                            <li>
+                                <p>What does for...of visit in an array?</p>
+                                <ul><li>Property names</li><li>Values</li><li>Only the first item</li></ul>
+                                <details><summary>Show answer</summary><p><strong>Values</strong>. for...of visits each value.</p></details>
+                            </li>
+                            <li>
+                                <p>How many times does a for...of loop over [2, 4, 6] run?</p>
+                                <ul><li>2</li><li>6</li><li>3</li></ul>
+                                <details><summary>Show answer</summary><p><strong>3</strong>. There are three array entries.</p></details>
+                            </li>
+                            <li>
+                                <p>When does a while loop stop?</p>
+                                <ul><li>When its condition becomes false</li><li>After exactly one pass</li><li>When it reaches the last line</li></ul>
+                                <details><summary>Show answer</summary><p><strong>When its condition becomes false</strong>. The condition controls whether another pass happens.</p></details>
+                            </li>
+                            <li>
+                                <p>What does i++ do?</p>
+                                <ul><li>Doubles i</li><li>Adds 1 to i</li><li>Subtracts 1 from i</li></ul>
+                                <details><summary>Show answer</summary><p><strong>Adds 1 to i</strong>. ++ increments the variable.</p></details>
+                            </li>
+                            <li>
+                                <p>Where should a running total be initialized?</p>
+                                <ul><li>Inside every pass</li><li>After the loop</li><li>Before the loop</li></ul>
+                                <details><summary>Show answer</summary><p><strong>Before the loop</strong>. The total must survive from one pass to the next.</p></details>
+                            </li>
+                        </ol>
+                    </details>
+                    <details class="public-exercise">
+                        <summary>Intermediate exercise</summary>
+                        <ol>
+                            <li>
+                                <p>What values does for (let i = 0; i &lt; 3; i++) visit?</p>
+                                <ul><li>1, 2, 3</li><li>0, 1, 2, 3</li><li>0, 1, 2</li></ul>
+                                <details><summary>Show answer</summary><p><strong>0, 1, 2</strong>. The condition fails as soon as i reaches 3.</p></details>
+                            </li>
+                            <li>
+                                <p>If total starts at 0, what is the sum of [3, 5, 7]?</p>
+                                <ul><li>15</li><li>12</li><li>7</li></ul>
+                                <details><summary>Show answer</summary><p><strong>15</strong>. Each item is added to the previous total.</p></details>
+                            </li>
+                            <li>
+                                <p>What does continue do?</p>
+                                <ul><li>Exits the loop entirely</li><li>Skips the rest of this iteration</li><li>Repeats the current iteration</li></ul>
+                                <details><summary>Show answer</summary><p><strong>Skips the rest of this iteration</strong>. continue moves to the next iteration.</p></details>
+                            </li>
+                            <li>
+                                <p>What does break do inside a loop?</p>
+                                <ul><li>Skips just one instruction</li><li>Resets the counter</li><li>Exits the loop</li></ul>
+                                <details><summary>Show answer</summary><p><strong>Exits the loop</strong>. break stops the nearest loop.</p></details>
+                            </li>
+                            <li>
+                                <p>How many times does for (let i = 2; i &lt;= 6; i += 2) run?</p>
+                                <ul><li>3</li><li>2</li><li>4</li></ul>
+                                <details><summary>Show answer</summary><p><strong>3</strong>. It visits 2, 4, and 6.</p></details>
+                            </li>
+                        </ol>
+                    </details>
+                    <details class="public-exercise">
+                        <summary>Advanced exercise</summary>
+                        <ol>
+                            <li>
+                                <p>Two nested loops run 2 and 3 times respectively. How many inner passes execute?</p>
+                                <ul><li>6</li><li>5</li><li>3</li></ul>
+                                <details><summary>Show answer</summary><p><strong>6</strong>. The inner loop runs three times for each outer pass.</p></details>
+                            </li>
+                            <li>
+                                <p>What index is the last valid one in an array of length 4?</p>
+                                <ul><li>4</li><li>3</li><li>2</li></ul>
+                                <details><summary>Show answer</summary><p><strong>3</strong>. Array indices start at zero.</p></details>
+                            </li>
+                            <li>
+                                <p>What values are logged by for (let i = 3; i &gt; 0; i--) console.log(i)?</p>
+                                <ul><li>3, 2, 1, 0</li><li>2, 1, 0</li><li>3, 2, 1</li></ul>
+                                <details><summary>Show answer</summary><p><strong>3, 2, 1</strong>. The condition stops the loop before zero prints.</p></details>
+                            </li>
+                            <li>
+                                <p>How many times does a while loop run if its condition is false initially?</p>
+                                <ul><li>0</li><li>1</li><li>It depends on the body</li></ul>
+                                <details><summary>Show answer</summary><p><strong>0</strong>. while checks the condition before entering the body.</p></details>
+                            </li>
+                            <li>
+                                <p>How many times does do...while run if its condition is always false?</p>
+                                <ul><li>0</li><li>1</li><li>2</li></ul>
+                                <details><summary>Show answer</summary><p><strong>1</strong>. do...while checks the condition after the first pass.</p></details>
+                            </li>
+                        </ol>
+                    </details>
+                </section>
+            </article>
+
+            <article id="functions" class="card lesson-stage-card">
+                <header class="lesson-stage-header">
+                    <span class="badge">Module 04</span>
+                    <h2>Functions &amp; Scope</h2>
+                </header>
+                <div class="lesson-columns">
+                    <section class="lesson-section lesson-reading">
+                        <h2>Read a Lesson</h2>
+                        <div class="lesson-copy">
+                            <section>
+                                <h3>Define a function and call it</h3>
+                                <p>A function groups behavior so you can reuse it. Parameters are the named inputs in the definition. Arguments are the values passed when you call it. Writing greet refers to the function. Writing greet() runs it. This difference matters later when you pass a callback to a browser event.</p>
+                            </section>
+                            <section>
+                                <h3>Return a result</h3>
+                                <p>Return sends a value back to the caller and exits the function. Logging prints a value for you to inspect. A function without an explicit return gives the caller undefined. An arrow function with a single expression can return that expression without writing return.</p>
+                                <div class="code-example"><span>JavaScript</span><pre tabindex="0"><code>const double = number =&gt; number * 2;
+const result = double(4);
+console.log(result); // 8</code></pre></div>
+                            </section>
+                            <section>
+                                <h3>Set defaults for optional arguments</h3>
+                                <p>A default parameter is used when an argument is omitted or explicitly set to undefined. Passing zero still counts as supplying a value. In the tax example, calling priceWithTax(100) uses the default rate, while priceWithTax(100, 0) uses zero.</p>
+                            </section>
+                            <section>
+                                <h3>Understand scope and closures</h3>
+                                <p>Variables declared inside a function are local to that function. An inner function can also access variables in its enclosing scope. A closure keeps that access even after the outer function finishes. Here, each counter remembers its own count.</p>
+                                <div class="code-example"><span>JavaScript</span><pre tabindex="0"><code>function makeCounter() {
+    let count = 0;
+    return () =&gt; ++count;
+}
+
+const next = makeCounter();
+console.log(next()); // 1
+console.log(next()); // 2</code></pre></div>
+                            </section>
+                            <section>
+                                <h3>Follow the tax calculation</h3>
+                                <p>In the example, price is 100 and tax takes the default of 0.1. The local variable extra becomes 10. The return value is 110, which is saved in total. Code outside the function can use total, while extra stays local.</p>
+                            </section>
+                        </div>
+                        <h3 class="lesson-example-title">Worked example</h3>
+                        <div class="code-example"><span>JavaScript</span><pre tabindex="0"><code>function priceWithTax(price, tax = 0.1) {
+    const extra = price * tax;
+    return price + extra;
+}
+
+const total = priceWithTax(100);
+console.log(total); // 110</code></pre></div>
+                    </section>
+                    <section class="lesson-section lesson-media">
+                        <h2>Lesson Video</h2>
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/N8ap4k_1QEQ" title="Functions &amp; Scope walkthrough" loading="lazy" allowfullscreen></iframe>
+                        </div>
+                    </section>
+                </div>
+                <section class="lesson-section practice">
+                    <h2>Lesson exercise</h2>
+                    <details class="public-exercise">
+                        <summary>Beginner exercise</summary>
+                        <ol>
+                            <li>
+                                <p>What does return do?</p>
+                                <ul><li>Prints to the console</li><li>Sends a result back to the caller</li><li>Declares a parameter</li></ul>
+                                <details><summary>Show answer</summary><p><strong>Sends a result back to the caller</strong>. The caller receives the return value.</p></details>
+                            </li>
+                            <li>
+                                <p>What is a parameter?</p>
+                                <ul><li>The returned result</li><li>A function call</li><li>A name for an input in the function definition</li></ul>
+                                <details><summary>Show answer</summary><p><strong>A name for an input in the function definition</strong>. Parameters represent inputs in a declaration.</p></details>
+                            </li>
+                            <li>
+                                <p>How do you call a function named greet?</p>
+                                <ul><li>greet()</li><li>greet</li><li>function greet</li></ul>
+                                <details><summary>Show answer</summary><p><strong>greet()</strong>. Parentheses call the function.</p></details>
+                            </li>
+                            <li>
+                                <p>Where can a variable declared with const inside a function be used?</p>
+                                <ul><li>Anywhere on the page</li><li>Within its local scope</li><li>Only outside the function</li></ul>
+                                <details><summary>Show answer</summary><p><strong>Within its local scope</strong>. It stays local to its enclosing scope.</p></details>
+                            </li>
+                            <li>
+                                <p>When is a default parameter used?</p>
+                                <ul><li>On every call</li><li>When the argument is zero</li><li>When the argument is omitted or undefined</li></ul>
+                                <details><summary>Show answer</summary><p><strong>When the argument is omitted or undefined</strong>. Passing undefined has the same effect as omitting the argument.</p></details>
+                            </li>
+                        </ol>
+                    </details>
+                    <details class="public-exercise">
+                        <summary>Intermediate exercise</summary>
+                        <ol>
+                            <li>
+                                <p>What is the result of (x =&gt; x * 2)(4)?</p>
+                                <ul><li>4</li><li>6</li><li>8</li></ul>
+                                <details><summary>Show answer</summary><p><strong>8</strong>. The arrow function doubles its input.</p></details>
+                            </li>
+                            <li>
+                                <p>What does function add(a, b) { return a + b; } return for add(2, 5)?</p>
+                                <ul><li>7</li><li>25</li><li>3</li></ul>
+                                <details><summary>Show answer</summary><p><strong>7</strong>. The two arguments are numbers and are added.</p></details>
+                            </li>
+                            <li>
+                                <p>What does a function with no return statement return?</p>
+                                <ul><li>null</li><li>undefined</li><li>false</li></ul>
+                                <details><summary>Show answer</summary><p><strong>undefined</strong>. A missing return value is undefined.</p></details>
+                            </li>
+                            <li>
+                                <p>What does greet(name = 'friend') receive in name for greet('Sam')?</p>
+                                <ul><li>"friend"</li><li>undefined</li><li>"Sam"</li></ul>
+                                <details><summary>Show answer</summary><p><strong>"Sam"</strong>. A supplied argument takes precedence over the default.</p></details>
+                            </li>
+                            <li>
+                                <p>What is stored by const run = greet;?</p>
+                                <ul><li>A reference to the function</li><li>The result of calling greet</li><li>The text name of greet</li></ul>
+                                <details><summary>Show answer</summary><p><strong>A reference to the function</strong>. There are no call parentheses.</p></details>
+                            </li>
+                        </ol>
+                    </details>
+                    <details class="public-exercise">
+                        <summary>Advanced exercise</summary>
+                        <ol>
+                            <li>
+                                <p>What does (function () { return 6; })() produce?</p>
+                                <ul><li>6</li><li>A function object</li><li>undefined</li></ul>
+                                <details><summary>Show answer</summary><p><strong>6</strong>. The final parentheses invoke the function immediately.</p></details>
+                            </li>
+                            <li>
+                                <p>What is a closure able to retain?</p>
+                                <ul><li>Only its return value</li><li>Access to variables in its enclosing scope</li><li>All variables on the page</li></ul>
+                                <details><summary>Show answer</summary><p><strong>Access to variables in its enclosing scope</strong>. A function keeps access to the environment where it was defined.</p></details>
+                            </li>
+                            <li>
+                                <p>What does ((value = 5) =&gt; value)(0) return?</p>
+                                <ul><li>5</li><li>undefined</li><li>0</li></ul>
+                                <details><summary>Show answer</summary><p><strong>0</strong>. Zero is a supplied value, so the default is skipped.</p></details>
+                            </li>
+                            <li>
+                                <p>What does () =&gt; ({ done: true }) return when called?</p>
+                                <ul><li>An object</li><li>A boolean</li><li>undefined</li></ul>
+                                <details><summary>Show answer</summary><p><strong>An object</strong>. Parentheses make the braces an object expression.</p></details>
+                            </li>
+                            <li>
+                                <p>What does function double(n) { return n * 2; } return for double(double(3))?</p>
+                                <ul><li>6</li><li>12</li><li>9</li></ul>
+                                <details><summary>Show answer</summary><p><strong>12</strong>. The inner call returns 6, then the outer call doubles it.</p></details>
+                            </li>
+                        </ol>
+                    </details>
+                </section>
+            </article>
+
+            <article id="arrays" class="card lesson-stage-card">
+                <header class="lesson-stage-header">
+                    <span class="badge">Module 05</span>
+                    <h2>Arrays &amp; Objects</h2>
+                </header>
+                <div class="lesson-columns">
+                    <section class="lesson-section lesson-reading">
+                        <h2>Read a Lesson</h2>
+                        <div class="lesson-copy">
+                            <section>
+                                <h3>Use arrays for ordered collections</h3>
+                                <p>An array holds values in order. Read the first entry with items[0] and the last with items[items.length - 1]. Use push to add to the end and pop to remove the last entry. These methods change the original array, even when you stored the array reference in a const variable.</p>
+                            </section>
+                            <section>
+                                <h3>Use objects for named properties</h3>
+                                <p>An object groups related information such as a task's title and completion status. Dot notation works when you know the property name. Bracket notation works when the key comes from a variable. An array of objects gives you a list of structured items.</p>
+                                <div class="code-example"><span>JavaScript</span><pre tabindex="0"><code>const task = { title: "Read", done: false };
+const key = "title";
+console.log(task[key]); // "Read"
+task.done = true;</code></pre></div>
+                            </section>
+                            <section>
+                                <h3>Select with filter and transform with map</h3>
+                                <p>Filter returns an array containing only the items that pass a check. Map returns a value for every item in the array you give it. To get only the names of finished tasks, filter for tasks whose done property is true, then map those tasks to their title.</p>
+                            </section>
+                            <section>
+                                <h3>Destructure and copy</h3>
+                                <p>Object destructuring pulls out named properties, while array destructuring uses positions. Spread creates a shallow copy of an array or object. You can change the new array itself without changing the original array, but objects nested inside both arrays still refer to the same objects.</p>
+                                <div class="code-example"><span>JavaScript</span><pre tabindex="0"><code>const task = { title: "Read", done: false };
+const { title } = task;
+const updated = { ...task, done: true };
+console.log(title);        // "Read"
+console.log(updated.done); // true</code></pre></div>
+                            </section>
+                            <section>
+                                <h3>Trace the completed task list</h3>
+                                <p>The example starts with two task objects. Filter removes 'Practice' because its done property is false. Map reads the title of the one remaining task, leaving an array containing 'Read'. The original tasks array still has two entries.</p>
+                            </section>
+                        </div>
+                        <h3 class="lesson-example-title">Worked example</h3>
+                        <div class="code-example"><span>JavaScript</span><pre tabindex="0"><code>const tasks = [
+    { title: "Read", done: true },
+    { title: "Practice", done: false }
+];
+
+const titles = tasks
+    .filter(task =&gt; task.done)
+    .map(task =&gt; task.title);
+
+console.log(titles); // ["Read"]</code></pre></div>
+                    </section>
+                    <section class="lesson-section lesson-media">
+                        <h2>Lesson Video</h2>
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/R8rmfD9Y5-c" title="Arrays &amp; Objects walkthrough" loading="lazy" allowfullscreen></iframe>
+                        </div>
+                    </section>
+                </div>
+                <section class="lesson-section practice">
+                    <h2>Lesson exercise</h2>
+                    <details class="public-exercise">
+                        <summary>Beginner exercise</summary>
+                        <ol>
+                            <li>
+                                <p>Which notation creates an array?</p>
+                                <ul><li>{ one: 1 }</li><li>[1, 2]</li><li>"1, 2"</li></ul>
+                                <details><summary>Show answer</summary><p><strong>[1, 2]</strong>. Square brackets create an array literal.</p></details>
+                            </li>
+                            <li>
+                                <p>Which index accesses the first array item?</p>
+                                <ul><li>1</li><li>-1</li><li>0</li></ul>
+                                <details><summary>Show answer</summary><p><strong>0</strong>. JavaScript array indexing starts at zero.</p></details>
+                            </li>
+                            <li>
+                                <p>What does object.count read?</p>
+                                <ul><li>The count property</li><li>The number of properties</li><li>The first item</li></ul>
+                                <details><summary>Show answer</summary><p><strong>The count property</strong>. Dot notation reads a named property.</p></details>
+                            </li>
+                            <li>
+                                <p>Which method adds an item to the end of an array?</p>
+                                <ul><li>pop</li><li>push</li><li>shift</li></ul>
+                                <details><summary>Show answer</summary><p><strong>push</strong>. push appends an item.</p></details>
+                            </li>
+                            <li>
+                                <p>What is [4, 8, 12].length?</p>
+                                <ul><li>12</li><li>2</li><li>3</li></ul>
+                                <details><summary>Show answer</summary><p><strong>3</strong>. The array contains three items.</p></details>
+                            </li>
+                        </ol>
+                    </details>
+                    <details class="public-exercise">
+                        <summary>Intermediate exercise</summary>
+                        <ol>
+                            <li>
+                                <p>What is [2, 3, 4].map(n =&gt; n * 2)?</p>
+                                <ul><li>[2, 3, 4]</li><li>[2, 4, 6]</li><li>[4, 6, 8]</li></ul>
+                                <details><summary>Show answer</summary><p><strong>[4, 6, 8]</strong>. map produces one transformed value per element.</p></details>
+                            </li>
+                            <li>
+                                <p>What is [2, 3, 4].filter(n =&gt; n &gt; 2)?</p>
+                                <ul><li>[3, 4]</li><li>[2]</li><li>[2, 3, 4]</li></ul>
+                                <details><summary>Show answer</summary><p><strong>[3, 4]</strong>. Only values greater than 2 pass the test.</p></details>
+                            </li>
+                            <li>
+                                <p>What does const { name } = { name: 'Mia' }; assign to name?</p>
+                                <ul><li>"name"</li><li>"Mia"</li><li>undefined</li></ul>
+                                <details><summary>Show answer</summary><p><strong>"Mia"</strong>. Object destructuring selects the matching property.</p></details>
+                            </li>
+                            <li>
+                                <p>What does [{ done: true }, { done: false }].filter(t =&gt; t.done).length return?</p>
+                                <ul><li>0</li><li>2</li><li>1</li></ul>
+                                <details><summary>Show answer</summary><p><strong>1</strong>. Only the first item passes the filter.</p></details>
+                            </li>
+                            <li>
+                                <p>What does [10, 20].map(n =&gt; n + 1)[0] return?</p>
+                                <ul><li>11</li><li>10</li><li>21</li></ul>
+                                <details><summary>Show answer</summary><p><strong>11</strong>. The first mapped value is 10 + 1.</p></details>
+                            </li>
+                        </ol>
+                    </details>
+                    <details class="public-exercise">
+                        <summary>Advanced exercise</summary>
+                        <ol>
+                            <li>
+                                <p>What is [1, 2, 3, 4].filter(n =&gt; n % 2 === 0).map(n =&gt; n * 3)?</p>
+                                <ul><li>[6, 12]</li><li>[3, 9]</li><li>[2, 4]</li></ul>
+                                <details><summary>Show answer</summary><p><strong>[6, 12]</strong>. filter keeps 2 and 4, then map triples them.</p></details>
+                            </li>
+                            <li>
+                                <p>What is [1, 2].concat([3])?</p>
+                                <ul><li>[1, 2, [3]]</li><li>[1, 2, 3]</li><li>[3, 1, 2]</li></ul>
+                                <details><summary>Show answer</summary><p><strong>[1, 2, 3]</strong>. concat joins the two arrays into a new array.</p></details>
+                            </li>
+                            <li>
+                                <p>What does const [first, , third] = [7, 8, 9]; assign to third?</p>
+                                <ul><li>8</li><li>undefined</li><li>9</li></ul>
+                                <details><summary>Show answer</summary><p><strong>9</strong>. The empty slot skips the second entry.</p></details>
+                            </li>
+                            <li>
+                                <p>What is the result of { ...{ done: false }, done: true }.done?</p>
+                                <ul><li>true</li><li>false</li><li>undefined</li></ul>
+                                <details><summary>Show answer</summary><p><strong>true</strong>. The later property overwrites the earlier one.</p></details>
+                            </li>
+                            <li>
+                                <p>After const copy = [...original], what does copy === original return?</p>
+                                <ul><li>true</li><li>false</li><li>It depends on the items</li></ul>
+                                <details><summary>Show answer</summary><p><strong>false</strong>. The spread creates a separate array object.</p></details>
+                            </li>
+                        </ol>
+                    </details>
+                </section>
+            </article>
+
+            <article id="dom" class="card lesson-stage-card">
+                <header class="lesson-stage-header">
+                    <span class="badge">Module 06</span>
+                    <h2>DOM &amp; Event Handling</h2>
+                </header>
+                <div class="lesson-columns">
+                    <section class="lesson-section lesson-reading">
+                        <h2>Read a Lesson</h2>
+                        <div class="lesson-copy">
+                            <section>
+                                <h3>Find elements in the DOM</h3>
+                                <p>The DOM is the browser's tree of page nodes. QuerySelector finds the first match for a CSS selector, such as #save for an ID or .task for a class. It returns null when nothing matches. QuerySelectorAll gives you a collection of all matches. Check that your selector is correct and that your script runs after the HTML exists.</p>
+                            </section>
+                            <section>
+                                <h3>Listen for user actions</h3>
+                                <p>Use addEventListener to connect a function to an event such as click or submit. Pass the function so the browser can call it later. If you pass save() instead of save, the function runs immediately and its return value is passed to addEventListener.</p>
+                            </section>
+                            <section>
+                                <h3>Read and handle an event</h3>
+                                <p>The listener receives an event object. The target is where the event started, while currentTarget is the element whose listener is running. When handling a form yourself, preventDefault() stops the browser's usual submission so your code can respond on the current page.</p>
+                                <div class="code-example"><span>JavaScript</span><pre tabindex="0"><code>const form = document.querySelector("#task-form");
+form.addEventListener("submit", event =&gt; {
+    event.preventDefault();
+    console.log(event.currentTarget.id); // "task-form"
+});</code></pre></div>
+                            </section>
+                            <section>
+                                <h3>Create and update page content</h3>
+                                <p>Use createElement to create a node and append to attach it to a parent. Set textContent when displaying plain text, especially text typed by a user. To change an element's appearance, use classList.toggle to add or remove a CSS class.</p>
+                            </section>
+                            <section>
+                                <h3>Try the button and status example</h3>
+                                <p>Start with the HTML below, then run the JavaScript example after these elements exist. It finds both elements, attaches a listener to the button, and updates the paragraph when the button is clicked. If you see an error about null, check that the IDs match and that the script runs after both elements are available.</p>
+                                <div class="code-example"><span>HTML</span><pre tabindex="0"><code>&lt;button id="save" type="button"&gt;Save&lt;/button&gt;
+&lt;p id="status"&gt;Ready&lt;/p&gt;</code></pre></div>
+                            </section>
+                        </div>
+                        <h3 class="lesson-example-title">Worked example</h3>
+                        <div class="code-example"><span>JavaScript</span><pre tabindex="0"><code>const button = document.querySelector("#save");
+const status = document.querySelector("#status");
+
+button.addEventListener("click", () =&gt; {
+    status.textContent = "Saved";
+});</code></pre></div>
+                    </section>
+                    <section class="lesson-section lesson-media">
+                        <h2>Lesson Video</h2>
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/5fb2aPlgoys" title="DOM &amp; Event Handling walkthrough" loading="lazy" allowfullscreen></iframe>
+                        </div>
+                    </section>
+                </div>
+                <section class="lesson-section practice">
+                    <h2>Lesson exercise</h2>
+                    <details class="public-exercise">
+                        <summary>Beginner exercise</summary>
+                        <ol>
+                            <li>
+                                <p>What does the DOM represent?</p>
+                                <ul><li>The browser history</li><li>The page as a tree of nodes</li><li>A list of network requests</li></ul>
+                                <details><summary>Show answer</summary><p><strong>The page as a tree of nodes</strong>. The DOM lets code read and change page nodes.</p></details>
+                            </li>
+                            <li>
+                                <p>What does querySelector('#save') find?</p>
+                                <ul><li>All buttons</li><li>Every element with class save</li><li>The first element with id save</li></ul>
+                                <details><summary>Show answer</summary><p><strong>The first element with id save</strong>. # denotes an ID selector.</p></details>
+                            </li>
+                            <li>
+                                <p>Which method registers a click handler?</p>
+                                <ul><li>addEventListener</li><li>querySelector</li><li>textContent</li></ul>
+                                <details><summary>Show answer</summary><p><strong>addEventListener</strong>. addEventListener connects an event to a function.</p></details>
+                            </li>
+                            <li>
+                                <p>Which property changes the text inside an element?</p>
+                                <ul><li>style</li><li>textContent</li><li>tagName</li></ul>
+                                <details><summary>Show answer</summary><p><strong>textContent</strong>. Assign textContent to replace its text.</p></details>
+                            </li>
+                            <li>
+                                <p>What event name is used for a button click?</p>
+                                <ul><li>"clicked"</li><li>"button"</li><li>"click"</li></ul>
+                                <details><summary>Show answer</summary><p><strong>"click"</strong>. The standard event name is click.</p></details>
+                            </li>
+                        </ol>
+                    </details>
+                    <details class="public-exercise">
+                        <summary>Intermediate exercise</summary>
+                        <ol>
+                            <li>
+                                <p>What does document.querySelector('.card') return when nothing matches?</p>
+                                <ul><li>An empty array</li><li>undefined</li><li>null</li></ul>
+                                <details><summary>Show answer</summary><p><strong>null</strong>. querySelector returns null if there is no match.</p></details>
+                            </li>
+                            <li>
+                                <p>Which call creates a new paragraph node?</p>
+                                <ul><li>document.createElement('p')</li><li>document.querySelector('p')</li><li>document.append('p')</li></ul>
+                                <details><summary>Show answer</summary><p><strong>document.createElement('p')</strong>. createElement builds a node without attaching it.</p></details>
+                            </li>
+                            <li>
+                                <p>What does element.classList.toggle('active') do?</p>
+                                <ul><li>Deletes the element</li><li>Adds or removes the class</li><li>Replaces every class</li></ul>
+                                <details><summary>Show answer</summary><p><strong>Adds or removes the class</strong>. toggle changes whether that class is present.</p></details>
+                            </li>
+                            <li>
+                                <p>What does button.addEventListener('click', save) pass as its second argument?</p>
+                                <ul><li>The result of calling save</li><li>A CSS selector</li><li>A function reference</li></ul>
+                                <details><summary>Show answer</summary><p><strong>A function reference</strong>. The browser calls save later when the click happens.</p></details>
+                            </li>
+                            <li>
+                                <p>How do you add a new node inside a container?</p>
+                                <ul><li>container.append(node)</li><li>node.querySelector(container)</li><li>container.textContent = node</li></ul>
+                                <details><summary>Show answer</summary><p><strong>container.append(node)</strong>. append inserts the node as a child.</p></details>
+                            </li>
+                        </ol>
+                    </details>
+                    <details class="public-exercise">
+                        <summary>Advanced exercise</summary>
+                        <ol>
+                            <li>
+                                <p>What does event.preventDefault() do on a form submit?</p>
+                                <ul><li>Prevents the normal form submission</li><li>Removes the listener</li><li>Stops all future submit events</li></ul>
+                                <details><summary>Show answer</summary><p><strong>Prevents the normal form submission</strong>. It cancels the browser's default action for that event.</p></details>
+                            </li>
+                            <li>
+                                <p>Which property points to the element where the event began?</p>
+                                <ul><li>event.currentTarget</li><li>event.target</li><li>event.type</li></ul>
+                                <details><summary>Show answer</summary><p><strong>event.target</strong>. target is the original event target.</p></details>
+                            </li>
+                            <li>
+                                <p>Which property points to the element whose listener is currently running?</p>
+                                <ul><li>event.target</li><li>event.detail</li><li>event.currentTarget</li></ul>
+                                <details><summary>Show answer</summary><p><strong>event.currentTarget</strong>. currentTarget identifies the listener's own element.</p></details>
+                            </li>
+                            <li>
+                                <p>How many matches can querySelectorAll return?</p>
+                                <ul><li>Zero or more</li><li>Exactly one</li><li>At most one</li></ul>
+                                <details><summary>Show answer</summary><p><strong>Zero or more</strong>. It returns a NodeList containing all matches.</p></details>
+                            </li>
+                            <li>
+                                <p>What does textContent do with the string '&lt;strong&gt;Hi&lt;/strong&gt;'?</p>
+                                <ul><li>Creates a bold element</li><li>Displays it as text</li><li>Throws a syntax error</li></ul>
+                                <details><summary>Show answer</summary><p><strong>Displays it as text</strong>. The string is treated as text rather than HTML.</p></details>
+                            </li>
+                        </ol>
+                    </details>
+                </section>
+            </article>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <div>
+            <a class="nav-logo" href="index.html"><img class="brand-icon" src="assets/icons/jsbasics-mark.svg" width="120" height="108" alt="">JSBasics</a>
+            <p>A beginner course in JavaScript.</p>
+        </div>
+        <span>2026</span>
+    </footer>
+    <script type="module" src="js/modules/publicExercises.js?v=lesson-columns"></script>
+</body>
+</html>

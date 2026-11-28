@@ -1,135 +1,24 @@
-// CORE FACTORY PATTERNS
-
-// SIMPLE FACTORY
-export class LessonCardFactory {
-    static create(type, data) {
-        switch (type) {
-            case "video":
-                return {
-                    type: "video",
-                    title: data.title,
-                    embedUrl: `https://www.youtube.com/embed/${data.youtubeId}`,
-                    expectedSeconds: data.expectedSeconds || 180
-                };
-            case "code":
-                return {
-                    type: "code",
-                    title: data.title,
-                    snippet: data.code || "// No snippet provided"
-                };
-            case "note":
-            default:
-                return {
-                    type: "note",
-                    title: data.title,
-                    summary: data.description || ""
-                };
-        }
-    }
-}
-
-// FACTORY METHOD
-export class BaseSectionRenderer {
-    constructor(title) {
-        this.title = title;
-    }
-
-    createElement() {
-        throw new Error("Subclasses must implement createElement()");
-    }
-
-    render(container) {
-        const element = this.createElement();
-        if (container) {
-            container.innerHTML = "";
-            container.appendChild(element);
-        }
-        return element;
-    }
-}
-
-export class VideoSectionRenderer extends BaseSectionRenderer {
+export class VideoSectionRenderer {
     constructor(title, youtubeId) {
-        super(title);
+        this.title = title;
         this.youtubeId = youtubeId;
     }
 
-    createElement() {
+    render(container) {
         const wrapper = document.createElement("div");
+        const video = document.createElement("iframe");
         wrapper.className = "video-wrapper";
-        wrapper.innerHTML = `
-            <iframe 
-                src="https://www.youtube.com/embed/${this.youtubeId}?rel=0" 
-                title="${this.title}"
-                frameborder="0" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowfullscreen>
-            </iframe>
-        `;
-        return wrapper;
+        video.src = "https://www.youtube.com/embed/" + this.youtubeId + "?rel=0";
+        video.title = this.title + " walkthrough";
+        video.loading = "lazy";
+        video.allowFullscreen = true;
+        wrapper.append(video);
+        container.replaceChildren(wrapper);
     }
 }
 
-export class QuizSectionRenderer extends BaseSectionRenderer {
-    constructor(title, questionCount) {
-        super(title);
-        this.questionCount = questionCount;
-    }
-
-    createElement() {
-        const box = document.createElement("div");
-        box.className = "quiz-banner";
-        box.innerHTML = `<strong>${this.title}</strong> — ${this.questionCount} quick questions ready.`;
-        return box;
-    }
-}
-
-// ABSTRACT FACTORY
-class LightWidgetFactory {
-    createBadge(text) {
-        const span = document.createElement("span");
-        span.className = "badge";
-        span.style.backgroundColor = "#e8f5e9";
-        span.style.color = "#1b5e20";
-        span.textContent = text;
-        return span;
-    }
-
-    createRewardCard(character) {
-        const div = document.createElement("div");
-        div.className = "character-card";
-        div.style.backgroundColor = "#ffffff";
-        div.innerHTML = `<span class="char-emoji">${character.icon}</span><strong>${character.name}</strong><small>${character.rarity}</small>`;
-        return div;
-    }
-}
-
-class DarkWidgetFactory {
-    createBadge(text) {
-        const span = document.createElement("span");
-        span.className = "badge";
-        span.style.backgroundColor = "#2e4a31";
-        span.style.color = "#a5d6a7";
-        span.textContent = text;
-        return span;
-    }
-
-    createRewardCard(character) {
-        const div = document.createElement("div");
-        div.className = "character-card";
-        div.style.backgroundColor = "#1a271c";
-        div.innerHTML = `<span class="char-emoji">${character.icon}</span><strong>${character.name}</strong><small>${character.rarity}</small>`;
-        return div;
-    }
-}
-
-export function getThemeWidgetFactory(isDarkMode) {
-    return isDarkMode ? new DarkWidgetFactory() : new LightWidgetFactory();
-}
-
-// STATIC FACTORY
 export class LearnerModel {
-    constructor({ id, email, fullName, points, streakCount, unlockedCharacters, isGuest }) {
+    constructor({ id, email, fullName, points, streakCount, unlockedCharacters, isGuest, avatarPath, providerAvatar }) {
         this.id = id;
         this.email = email;
         this.fullName = fullName;
@@ -137,16 +26,26 @@ export class LearnerModel {
         this.streakCount = streakCount;
         this.unlockedCharacters = unlockedCharacters;
         this.isGuest = isGuest;
+        this.avatarPath = avatarPath;
+        this.providerAvatar = providerAvatar;
     }
 
     static fromSupabaseProfile(authUser, profileRow) {
+        const metadata = authUser.user_metadata ?? {};
+        const google = authUser.identities?.find(identity => identity.provider === "google")?.identity_data;
+        const providerAvatar = google?.avatar_url || google?.picture
+            || (authUser.app_metadata?.provider === "google" ? metadata.avatar_url || metadata.picture : null);
+        const names = [metadata.jsbasics_display_name, profileRow?.full_name, metadata.full_name, metadata.name, authUser.email?.split("@")[0]];
+        const fullName = names.find(name => typeof name === "string" && name.trim())?.trim() || "Learner";
         return new LearnerModel({
             id: authUser.id,
             email: authUser.email,
-            fullName: profileRow?.full_name || authUser.user_metadata?.full_name || authUser.email.split("@")[0],
+            fullName,
             points: profileRow?.points ?? 0,
             streakCount: profileRow?.streak_count ?? 1,
-            unlockedCharacters: profileRow?.unlocked_characters ?? ["starter_bot"],
+            unlockedCharacters: profileRow?.unlocked_characters ?? [],
+            avatarPath: metadata.jsbasics_avatar_path,
+            providerAvatar,
             isGuest: false
         });
     }
@@ -157,95 +56,61 @@ export class LearnerModel {
             email: "",
             fullName: "Guest Learner",
             points: 0,
-            streakCount: 1,
-            unlockedCharacters: ["starter_bot"],
+            streakCount: 0,
+            unlockedCharacters: [],
             isGuest: true
         });
     }
 }
 
-// FUNCTION FACTORY
-export function createPaceTimer(expectedSeconds, onTick, onExpire) {
-    let remaining = expectedSeconds;
-    let elapsed = 0;
-    let intervalId = null;
+// Factory, each call creates timer with deadline and interval.
+export function createPaceTimer(seconds, onTick, onExpire) {
+    let deadline = null;
+    let interval;
+
+    function stop() {
+        clearInterval(interval);
+        deadline = null;
+    }
 
     return {
         start() {
-            this.stop();
-            remaining = expectedSeconds;
-            elapsed = 0;
-            if (onTick) onTick(remaining, elapsed);
-
-            intervalId = setInterval(() => {
-                elapsed += 1;
-                remaining = Math.max(0, expectedSeconds - elapsed);
-                if (onTick) onTick(remaining, elapsed);
-                if (remaining === 0 && onExpire) {
+            stop();
+            deadline = Date.now() + seconds * 1000;
+            onTick(seconds);
+            interval = setInterval(() => {
+                const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+                onTick(remaining);
+                if (remaining === 0) {
+                    stop();
                     onExpire();
                 }
-            }, 1000);
+            }, 200);
         },
-        stop() {
-            if (intervalId) {
-                clearInterval(intervalId);
-                intervalId = null;
-            }
-        },
+        stop,
         isFinishedEarly() {
-            return elapsed > 0 && elapsed <= expectedSeconds;
-        },
-        getElapsedSeconds() {
-            return elapsed;
+            return deadline !== null && Date.now() < deadline;
         }
     };
 }
 
-// CLASS-BASED FACTORY
 export class ToastNotificationFactory {
-    constructor(containerId = "toastContainer") {
-        this.containerId = containerId;
-    }
-
-    _buildToast(message, type) {
+    create(message, type) {
         const toast = document.createElement("div");
-        toast.className = `toast-banner toast-${type}`;
+        toast.className = "toast-banner toast-" + type;
         toast.textContent = message;
         return toast;
     }
 
-    createSuccess(msg) {
-        return this._buildToast(`✅ ${msg}`, "success");
-    }
-
-    createStreakAlert(days) {
-        return this._buildToast(`🔥 ${days}-Day Learning Streak Active!`, "streak");
+    createSuccess(message) {
+        return this.create(message, "success");
     }
 
     createCharacterAward(character) {
-        return this._buildToast(`🎉 Speed Bonus! Unlocked Gizmo Companion: ${character.icon} ${character.name}!`, "award");
+        return this.create("Companion unlocked: " + character.name, "award");
     }
 
-    createError(msg) {
-        return this._buildToast(`⚠️ ${msg}`, "error");
+    createError(message) {
+        return this.create(message, "error");
     }
-}
-
-// CONSTRUCTOR FACTORY
-export function CharacterAward(id, name, role, icon, rarity = "Common") {
-    this.id = id;
-    this.name = name;
-    this.role = role;
-    this.icon = icon;
-    this.rarity = rarity;
-    this.unlocked = false;
-
-    this.unlock = function () {
-        this.unlocked = true;
-        return this;
-    };
-
-    this.getSummary = function () {
-        return `${this.icon} ${this.name} (${this.rarity}) — ${this.role}`;
-    };
 }

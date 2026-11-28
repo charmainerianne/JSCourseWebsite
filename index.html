@@ -4,126 +4,170 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>JSBasics LMS — Interactive JavaScript Course</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/jsbasics-favicon.svg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/layout.css">
-    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/base.css?v=blue-yellow">
+    <link rel="stylesheet" href="css/layout.css?v=js-mark">
+    <link rel="stylesheet" href="css/components.css?v=final-review">
+    <link rel="stylesheet" href="css/landing.css?v=home-practice">
 </head>
 <body>
-
-    <!-- TOP HEADER HUD -->
     <header class="navbar">
         <div class="nav-container">
-            <a href="#workspace" class="nav-logo">JS<span>Basics</span> <small class="badge">LMS</small></a>
-
-            <div class="hud-stats">
-                <div class="hud-pill" title="Daily Login Streak">
-                    <span>🔥</span>
-                    <strong id="headerStreakCount">1d</strong>
-                </div>
-                <div class="hud-pill" title="Total Experience Points">
-                    <span>⭐</span>
-                    <strong id="headerPointsCount">0 XP</strong>
-                </div>
-                <div class="hud-pill hud-avatar" id="headerActiveAvatar" title="Active Gizmo Companion">
-                    🤖
-                </div>
-            </div>
-
+            <a href="index.html" class="nav-logo" data-page="home"><img class="brand-icon" src="assets/icons/jsbasics-mark.svg" width="120" height="108" alt="">JSBasics</a>
+            <details class="top-menu" id="courseMenu" open>
+                <summary>Menu</summary>
+                <nav class="top-links" aria-label="Course navigation">
+                    <button class="top-link" data-page="about" type="button">About</button>
+                    <details class="lesson-nav" id="lessonNav">
+                        <summary>Lessons</summary>
+                        <div class="lesson-dropdown">
+                        <p id="sidebarProgressText" class="progress-text">Log in or sign up to track progress.</p>
+                        <progress id="sidebarProgressBar" hidden max="6" value="0" aria-label="Course progress"></progress>
+                        <div id="sidebarLessonList" class="sidebar-lesson-list">
+                            <a class="sidebar-lesson-btn" href="lessons.html#variables">Variables, Data Types &amp; Operators</a>
+                            <a class="sidebar-lesson-btn" href="lessons.html#conditionals">Conditionals &amp; Logic</a>
+                            <a class="sidebar-lesson-btn" href="lessons.html#loops">Loops &amp; Iteration</a>
+                            <a class="sidebar-lesson-btn" href="lessons.html#functions">Functions &amp; Scope</a>
+                            <a class="sidebar-lesson-btn" href="lessons.html#arrays">Arrays &amp; Objects</a>
+                            <a class="sidebar-lesson-btn" href="lessons.html#dom">DOM &amp; Event Handling</a>
+                        </div>
+                        </div>
+                    </details>
+                    <button class="top-link" data-page="quiz" type="button">Final Review</button>
+                    <button class="top-link" data-page="feedback" type="button">Feedback</button>
+                </nav>
+            </details>
             <div class="nav-actions">
-                <button id="themeToggle" class="btn btn-secondary" type="button">Dark Mode</button>
-                <button id="openAuthModalBtn" class="btn btn-primary" type="button">Log In / Sign Up</button>
-                <div id="headerUserBadge" class="user-badge hidden">
-                    <span id="headerUserName">Learner</span>
-                    <button id="logoutBtn" class="btn btn-outline btn-sm" type="button">Log Out</button>
-                </div>
+                <div class="hud-pill" title="Daily streak" data-member-stat hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-3-2-5-4-7 0 3-2 4-3 4 1-4-1-7-3-10 0 5-4 8-4 13a7 7 0 0 0 7 7Z"/></svg><strong id="headerStreakCount">0d</strong></div>
+                <div class="hud-pill xp-pill" data-member-stat hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg><strong id="headerPointsCount">0 XP</strong></div>
+                <button id="companionProfileLink" class="avatar-link" data-page="profile" hidden type="button" aria-label="View profile and companions">
+                    <span class="hud-avatar" id="headerActiveAvatar"></span>
+                </button>
+            </div>
+            <div class="nav-account">
+                <button id="openAuthModalBtn" class="btn btn-primary account-button" type="button">Log in / Sign up</button>
+                <button id="headerUserBadge" class="btn btn-secondary account-button hidden" data-page="profile" type="button"><span id="headerProfileAvatar" class="profile-avatar profile-avatar-small" aria-hidden="true"></span>Profile</button>
+                <button class="btn btn-secondary settings-button" data-page="settings" type="button" aria-label="Settings" title="Settings">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4l.5 2.5 2 .9 2.2-1.3 2.8 2.8-1.3 2.2.9 2 2.5.5v4l-2.5.5-.9 2 1.3 2.2-2.8 2.8-2.2-1.3-2 .9L14 26h-4l-.5-2.5-2-.9-2.2 1.3-2.8-2.8 1.3-2.2-.9-2-2.5-.5v-4l2.5-.5.9-2-1.3-2.2 2.8-2.8 2.2 1.3 2-.9Z" transform="translate(1.8 -.6) scale(.85)"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- MAIN COLUMN COURSE WORKSPACE -->
-    <main id="workspace" class="lms-workspace">
-        <!-- LEFT SIDEBAR: TOPICS & OVERALL PROGRESS -->
-        <aside class="lms-sidebar">
-            <div class="sidebar-header">
-                <h3>Course Modules</h3>
-                <div class="progress-bar-container">
-                    <div id="sidebarProgressBar" class="progress-bar"></div>
-                </div>
-                <p id="sidebarProgressText" class="progress-text">0 of 6 lessons completed (0%)</p>
-            </div>
-
-            <div id="sidebarLessonList" class="sidebar-lesson-list"></div>
-        </aside>
-
-        <!-- CENTER LEARNING STAGE -->
+    <main id="workspace" class="course-workspace">
         <div class="lms-main-content">
-            <!-- ACTIVE LESSON PLAYER CARD -->
-            <section class="card lesson-stage-card">
-                <div class="lesson-stage-header">
-                    <div>
-                        <span id="activeLessonTag" class="badge">Module 01</span>
-                        <h1 id="activeLessonTitle">Variables, Data Types & Operators</h1>
-                        <p id="activeLessonDesc" class="lesson-subtitle"></p>
+            <section id="home" class="landing" data-panel aria-labelledby="homeTitle">
+                <div class="landing-hero">
+                    <div class="hero-copy">
+                        <h1 id="homeTitle" tabindex="-1">Learn JavaScript.<br><em>One lesson at a time.</em></h1>
+                        <p>Read a short lesson, see how the code works, and try it yourself. Start with variables and build up to interactive webpages.</p>
+                        <div class="hero-actions">
+                            <a id="homeStart" class="btn hero-start" href="lessons.html#variables" data-lesson="variables">Start learning</a>
+                            <a class="hero-secondary" href="#curriculum">Browse modules</a>
+                        </div>
+                        <p id="homeNextModule" class="hero-note" hidden></p>
+                        <button id="homeCertificateLink" class="btn hero-start" type="button" data-page="profile" hidden>View certificate</button>
+                        <p id="homeGuestNote" class="hero-note">Read, watch, and practice without an account. Sign in to save your progress.</p>
                     </div>
+                    <div class="hero-example" aria-label="JavaScript example">
+                        <div class="example-title"><span>practice.js</span><span>JavaScript</span></div>
+                        <pre><code><span class="example-keyword">const</span> lessons = [<span class="example-string">"Read"</span>, <span class="example-string">"Practice"</span>];
 
-                    <div class="pace-timer-box">
-                        <span class="pace-label">Target Pace Timer</span>
-                        <div id="paceTimerDisplay" class="pace-clock">03:00</div>
-                        <span id="paceTimerStatus" class="pace-status bonus-active">⚡ Speed Bonus Active</span>
+<span class="example-keyword">for</span> (<span class="example-keyword">const</span> lesson <span class="example-keyword">of</span> lessons) {
+    console.log(lesson);
+}</code></pre>
+                        <div class="example-output">
+                            <div>
+                                <span>Output</span>
+                                <pre id="exampleResult" role="log" aria-label="Example output"></pre>
+                            </div>
+                            <button id="runExample" class="btn example-run" type="button" hidden>Run example</button>
+                        </div>
                     </div>
                 </div>
 
-                <!-- YOUTUBE VIDEO EMBED -->
-                <div id="lessonVideoContainer" class="lesson-video-host"></div>
-
-                <!-- LESSON NOTES & REWARD PREVIEW -->
-                <div id="lessonNotesContainer"></div>
-
-                <div class="lesson-action-bar">
-                    <p id="lessonRewardPreview" class="reward-preview-text"></p>
-                    <button id="completeLessonBtn" class="btn btn-primary" type="button">
-                        Complete Lesson & Claim XP
-                    </button>
-                </div>
+                <section id="curriculum" class="landing-curriculum" aria-labelledby="curriculumTitle">
+                    <div class="curriculum-heading">
+                        <h2 id="curriculumTitle">Explore the course</h2>
+                        <p>Six modules, each with a video and three levels of practice.</p>
+                    </div>
+                    <div class="curriculum-grid">
+                        <a href="lessons.html#variables" data-lesson="variables"><strong>Variables, Data Types &amp; Operators</strong><span>Store values and compare them.</span></a>
+                        <a href="lessons.html#conditionals" data-lesson="conditionals"><strong>Conditionals &amp; Logic</strong><span>Make decisions with your code.</span></a>
+                        <a href="lessons.html#loops" data-lesson="loops"><strong>Loops &amp; Iteration</strong><span>Repeat an operation over a list.</span></a>
+                        <a href="lessons.html#functions" data-lesson="functions"><strong>Functions &amp; Scope</strong><span>Write reusable code with inputs and results.</span></a>
+                        <a href="lessons.html#arrays" data-lesson="arrays"><strong>Arrays &amp; Objects</strong><span>Organize, filter, and transform data.</span></a>
+                        <a href="lessons.html#dom" data-lesson="dom"><strong>DOM &amp; Event Handling</strong><span>Update a page when someone interacts with it.</span></a>
+                    </div>
+                </section>
             </section>
 
-            <!-- GIZMO CHARACTER TROPHY SHELF -->
-            <section class="card">
-                <div class="section-header-inline">
-                    <div>
-                        <h2>Gizmo Character Companions</h2>
-                        <p>Finish lessons before the target pace timer ends to unlock rare companions.</p>
-                    </div>
-                </div>
-                <div id="characterTrophyShelf" class="character-grid"></div>
-            </section>
+            <article id="lesson" class="card lesson-stage-card" data-panel hidden aria-labelledby="activeLessonTitle">
+                <header class="lesson-stage-header">
+                    <span id="activeLessonTag" class="badge">Module 01</span>
+                    <h1 id="activeLessonTitle" tabindex="-1">Variables, Data Types &amp; Operators</h1>
+                    <p id="activeLessonDesc" class="lesson-subtitle"></p>
+                </header>
 
-            <!-- CONCEPT CHECK QUIZ -->
-            <section id="quiz" class="card">
-                <div class="section-header-inline">
-                    <div>
-                        <h2>Concept Check Quiz</h2>
-                        <p>Test your understanding of core JavaScript fundamentals.</p>
-                    </div>
+                <div class="lesson-columns">
+                    <section class="lesson-section lesson-reading" aria-labelledby="lessonReadingTitle">
+                        <h2 id="lessonReadingTitle">Read a Lesson</h2>
+                        <div id="lessonNotesContainer" class="lesson-copy"></div>
+                        <h3 class="lesson-example-title">Worked example</h3>
+                        <div class="code-example"><span>JavaScript</span><pre tabindex="0"><code id="lessonCode"></code></pre></div>
+                    </section>
+                    <section class="lesson-section lesson-media" aria-labelledby="lessonVideoTitle">
+                        <h2 id="lessonVideoTitle">Lesson Video</h2>
+                        <div id="lessonVideoContainer"></div>
+                        <div class="exercise-trigger-row">
+                            <button id="openExercise" class="btn btn-primary exercise-trigger" type="button" aria-haspopup="dialog" aria-controls="exerciseDrawer">Take the lesson test</button>
+                        </div>
+                    </section>
                 </div>
-                <div id="quizContent"></div>
-                <button id="submitQuizBtn" class="btn btn-primary" type="button">Submit Answers</button>
-                <div id="quizResult" class="output-box hidden"></div>
-            </section>
+                <dialog id="exerciseDrawer" class="exercise-drawer" aria-labelledby="practiceTitle" aria-describedby="exerciseLessonName">
+                    <header class="exercise-drawer-header">
+                        <div>
+                            <h2 id="practiceTitle">Lesson exercise</h2>
+                            <p id="exerciseLessonName"></p>
+                        </div>
+                        <button class="drawer-close-btn" type="button" data-close-exercise aria-label="Close lesson test" autofocus>&times;</button>
+                    </header>
+                    <div class="exercise-drawer-body" tabindex="0">
+                        <div id="lessonChallenge"></div>
+                    </div>
+                </dialog>
+            </article>
 
-            <!-- FEEDBACK & Q&A (SUPABASE) -->
-            <section id="feedback" class="card">
-                <div class="section-header-inline">
-                    <div>
-                        <h2>Feedback & Q&A</h2>
-                        <p>Have questions about a topic? Send a message directly to the course database.</p>
-                    </div>
+            <section id="quiz" class="card course-panel" data-panel hidden aria-labelledby="quizTitle">
+                <h1 id="quizTitle" tabindex="-1">Final Review</h1>
+                <div id="reviewIntro">
+                    <p>Answer 12 questions, two from each module. The review is untimed and you can change your answers before submitting.</p>
+                    <button id="startReview" class="btn btn-primary review-start" type="button">Start review</button>
                 </div>
+                <form id="reviewForm" hidden>
+                    <p id="reviewCount" class="review-count"></p>
+                    <progress id="reviewProgress" aria-label="Question position"></progress>
+                    <div id="reviewQuestion"></div>
+                    <p id="reviewMessage" class="error-text" role="status"></p>
+                    <div class="review-actions">
+                        <button id="reviewBack" class="btn btn-secondary" type="button">Back</button>
+                        <button id="reviewNext" class="btn btn-primary" type="submit">Next</button>
+                    </div>
+                </form>
+                <section id="reviewResults" aria-labelledby="reviewResultsTitle" hidden>
+                    <h2 id="reviewResultsTitle" tabindex="-1">Your results</h2>
+                    <p id="reviewScore" class="review-score"></p>
+                    <div id="reviewTopics" class="review-topics"></div>
+                    <button id="retryReview" class="btn btn-primary review-start" type="button">Try a new set</button>
+                </section>
+            </section>
+            <section id="feedback" class="card course-panel" data-panel hidden aria-labelledby="feedbackTitle">
+                <h1 id="feedbackTitle" tabindex="-1">Feedback</h1>
                 <form id="feedbackForm" novalidate>
                     <div class="form-group">
                         <label for="userName">Full Name</label>
@@ -144,22 +188,92 @@
                     <div id="formSuccessBadge" class="success-badge hidden">Feedback saved!</div>
                 </form>
             </section>
+            <section id="about" class="card course-panel" data-panel hidden aria-labelledby="aboutTitle">
+                <h1 id="aboutTitle" tabindex="-1">About JSBasics</h1>
+                <p>JSBasics is a beginner JavaScript course with six modules covering variables, conditionals, loops, functions, arrays and objects, and DOM events.</p>
+                <p>Each module includes a written lesson, a code example, a video walkthrough, and three levels of practice.</p>
+                <p>Sign in to save your progress, earn XP, and unlock companions through timed practice.</p>
+            </section>
+            <section id="profile" class="card course-panel" data-panel hidden aria-labelledby="profileTitle">
+                <h1 id="profileTitle" tabindex="-1">Profile</h1>
+                <div class="profile-identity">
+                    <div class="profile-avatar-control">
+                        <span id="profileAvatar" class="profile-avatar" aria-hidden="true"></span>
+                        <button id="changeProfilePhoto" class="profile-camera" type="button" aria-label="Choose a profile photo" title="Choose a profile photo" hidden>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="4"/></svg>
+                        </button>
+                    </div>
+                    <div>
+                        <p id="headerUserName">Guest learner</p>
+                        <button id="editProfileBtn" class="btn btn-secondary" type="button" aria-expanded="false" aria-controls="editProfileForm" hidden>Edit profile</button>
+                    </div>
+                </div>
+                <form id="editProfileForm" class="profile-editor" hidden>
+                    <div class="form-group">
+                        <label for="profileDisplayName">Display name</label>
+                        <input id="profileDisplayName" type="text" autocomplete="name" maxlength="80" required />
+                    </div>
+                    <input id="profilePhoto" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+                    <div class="profile-editor-actions">
+                        <button class="btn btn-primary" type="submit">Save profile</button>
+                        <button id="cancelProfileEdit" class="btn btn-secondary" type="button">Cancel</button>
+                    </div>
+                </form>
+                <p id="profileEditStatus" class="profile-edit-status" role="status"></p>
+                <section id="profileUsername" class="profile-username" aria-labelledby="profileUsernameTitle" hidden>
+                    <h2 id="profileUsernameTitle">Username</h2>
+                    <p id="profileUsernameStatus" role="status"></p>
+                    <form id="profileUsernameForm" hidden>
+                        <div class="form-group">
+                            <label for="profileUsernameInput">Choose a username</label>
+                            <input type="text" id="profileUsernameInput" autocomplete="username" autocapitalize="none" spellcheck="false" pattern="[a-zA-Z0-9_]{3,24}" minlength="3" maxlength="24" aria-describedby="profileUsernameHint" required />
+                            <small id="profileUsernameHint">Use 3 to 24 letters, numbers, or underscores.</small>
+                        </div>
+                        <button class="btn btn-primary" type="submit">Save username</button>
+                    </form>
+                    <button id="retryUsername" class="btn btn-secondary" type="button" hidden>Try again</button>
+                </section>
+                <p id="companionSignInNotice">Log in or sign up to unlock companions.</p>
+                <div id="companionCollection" hidden>
+                    <h2>Companions</h2>
+                    <p>Solve timed challenges to unlock companions.</p>
+                    <div id="characterTrophyShelf" class="character-grid"></div>
+                </div>
+                <section id="courseCertificate" class="course-certificate" hidden aria-labelledby="certificateTitle">
+                    <h2 id="certificateTitle">Course completion certificate</h2>
+                    <p>You have completed all six modules. Download your certificate with your learner name.</p>
+                    <button id="downloadCertificate" type="button" class="btn btn-primary">Download certificate</button>
+                </section>
+            </section>
+            <section id="settings" class="card course-panel" data-panel hidden aria-labelledby="settingsTitle">
+                <h1 id="settingsTitle" tabindex="-1">Settings</h1>
+                <div class="setting-row">
+                    <span>Appearance</span>
+                    <button id="themeToggle" class="btn btn-secondary" type="button" aria-pressed="false">Dark mode</button>
+                </div>
+                <button id="logoutBtn" class="btn btn-logout hidden" type="button">Log out</button>
+            </section>
         </div>
     </main>
-
-    <!-- SUPABASE AUTH MODAL (EMAIL/PASSWORD + GOOGLE) -->
+    <footer class="site-footer">
+        <div>
+            <a class="nav-logo" href="index.html" data-page="home"><img class="brand-icon" src="assets/icons/jsbasics-mark.svg" width="120" height="108" alt="">JSBasics</a>
+            <p>A beginner course in JavaScript.</p>
+        </div>
+        <span>2026</span>
+    </footer>
     <div id="authModalOverlay" class="modal-overlay hidden">
-        <div class="modal-card card">
+        <div class="modal-card card" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
             <div class="modal-header">
                 <h2 id="authModalTitle">Welcome Back</h2>
-                <button id="closeAuthModalBtn" class="drawer-close-btn" type="button">&times;</button>
+                <button id="closeAuthModalBtn" class="drawer-close-btn" type="button" aria-label="Close sign-in">&times;</button>
             </div>
 
             <button id="googleSignInBtn" class="btn btn-google" type="button">
                 <span>G</span> Continue with Google
             </button>
 
-            <div class="modal-divider"><span>or with email</span></div>
+            <div id="authDivider" class="modal-divider"><span>or with email</span></div>
 
             <form id="supabaseAuthForm">
                 <div id="authNameGroup" class="form-group hidden">
@@ -168,32 +282,62 @@
                 </div>
                 <div class="form-group">
                     <label for="authEmail">Email Address</label>
-                    <input type="email" id="authEmail" autocomplete="email" placeholder="student@example.com" required />
+                    <input type="email" id="authEmail" autocomplete="username" placeholder="student@example.com" required />
+                </div>
+                <div id="authUsernameGroup" class="form-group" hidden>
+                    <label for="authUsername">Username</label>
+                    <input type="text" id="authUsername" autocomplete="username" autocapitalize="none" spellcheck="false" pattern="[a-zA-Z0-9_]{3,24}" maxlength="24" title="3 to 24 letters, digits, or underscores" disabled />
                 </div>
                 <div class="form-group">
                     <label for="authPassword">Password</label>
                     <input type="password" id="authPassword" autocomplete="current-password" placeholder="Minimum 6 characters" required />
                 </div>
 
-                <small id="authErrorMsg" class="error-text" style="display:block; margin-top:0.5rem;"></small>
-
                 <button id="authSubmitBtn" type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
                     Log In
                 </button>
             </form>
 
-            <p class="modal-switch-text">
+            <form id="passwordRecoveryForm" hidden>
+                <div id="recoveryEmailGroup" class="form-group">
+                    <label for="recoveryEmail">Email used at signup</label>
+                    <input type="email" id="recoveryEmail" autocomplete="email" />
+                </div>
+                <div id="recoveryCodeGroup" class="form-group" hidden>
+                    <label for="recoveryCode">Email code</label>
+                    <input type="text" id="recoveryCode" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,10}" maxlength="10" />
+                </div>
+                <div id="recoveryPasswordGroup" hidden>
+                    <div class="form-group">
+                        <label for="recoveryPassword">New password</label>
+                        <input type="password" id="recoveryPassword" autocomplete="new-password" minlength="6" />
+                    </div>
+                </div>
+                <p id="recoveryHint" class="auth-hint" role="status"></p>
+                <button id="recoverySubmitBtn" class="btn btn-primary auth-submit" type="submit">Send code</button>
+                <button id="restartRecoveryBtn" class="link-btn" type="button" hidden>Request a new code</button>
+                <button id="backToLoginBtn" class="link-btn" type="button">Back to log in</button>
+            </form>
+
+            <small id="authErrorMsg" class="error-text" role="status"></small>
+            <p id="authModeSwitch" class="modal-switch-text">
                 <span id="authModePrompt">Don't have an account yet?</span>
                 <button id="toggleAuthModeBtn" type="button" class="link-btn">Sign Up</button>
             </p>
+            <p class="modal-switch-text"><button id="forgotPasswordBtn" class="link-btn" type="button">Forgot password?</button></p>
         </div>
     </div>
-
-    <!-- FLOATING TOAST NOTIFICATIONS -->
-    <div id="toastContainer" class="toast-container"></div>
-
-    <!-- SUPABASE JS SDK v2 -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script type="module" src="js/app.js"></script>
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+    <p id="lessonLoading" role="status" hidden>Interactive features could not load. <a href="lessons.html">Open the guest lessons</a>.</p>
+    <script type="module">
+        const notice = document.getElementById("lessonLoading");
+        import("./js/app.js?v=game-module").then(({ startCourse }) => {
+            startCourse();
+            notice.hidden = true;
+        }).catch(error => {
+            notice.hidden = false;
+            console.error("JSBasics startup failed:", error);
+        });
+    </script>
 </body>
 </html>

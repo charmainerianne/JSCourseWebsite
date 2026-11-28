@@ -1,0 +1,159 @@
+﻿.course-workspace {
+    width: min(100% - clamp(1.5rem, 4vw, 4rem), 90rem);
+    min-height: calc(100vh - 14rem);
+    margin-inline: auto;
+    padding-block: clamp(.75rem, 2.4vw, 2rem) clamp(2.5rem, 5vw, 5rem);
+}
+
+.course-workspace .lms-main-content { min-width: 0; }
+.course-workspace > div > .course-panel { max-width: 64rem; margin-inline: auto; }
+
+.top-menu { margin-inline: auto; }
+.top-menu > summary { display: none; }
+.top-links, .nav-account { display: flex; align-items: center; gap: .35rem; }
+.nav-account { flex-shrink: 0; }
+.nav-container:has(.top-menu) .nav-actions:not(:has(> :not([hidden]))) { display: none; }
+.top-link, .top-links .lesson-nav > summary, .public-menu > summary {
+    padding: .55rem .65rem;
+    border: 0;
+    border-radius: .5rem;
+    background: transparent;
+    color: var(--ink);
+    white-space: nowrap;
+    font-size: .875rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+.top-link:hover, .top-link[aria-current], .top-links .lesson-nav > summary:hover, .lesson-nav[open] > summary {
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+}
+.top-links .lesson-nav, .public-menu { position: relative; }
+.lesson-dropdown {
+    display: grid;
+    min-width: min(19rem, 80vw);
+    gap: .3rem;
+    position: absolute;
+    top: calc(100% + .65rem);
+    left: 0;
+    padding: .8rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: .8rem;
+    box-shadow: 0 .8rem 1.8rem #10274e22;
+    z-index: 1;
+    animation: dropdown-in .15s ease-out both;
+}
+.public-menu .lesson-dropdown { left: auto; right: 0; }
+.public-menu .lesson-dropdown a { padding: .35rem; }
+.nav-account .settings-button[aria-current] { color: var(--accent-ink); border-color: var(--accent); }
+
+.landing-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    border-radius: 1.35rem;
+    padding: clamp(2rem, 6.1vw, 6rem);
+    background: radial-gradient(ellipse at 95% 5%, #255faf, transparent 58%), #0d2346;
+    color: #f3f8ff;
+    isolation: isolate;
+}
+.hero-copy { animation: rise-in .55s ease-out both; }
+.hero-copy h1 { font-size: clamp(2.25rem, 5.3vw, 5rem); letter-spacing: -.065em; line-height: 1.04; }
+.hero-copy h1 em { color: #ffda55; font-style: normal; }
+.hero-copy p { max-width: 43ch; margin-top: 1.15rem; color: #d4e4fc; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.25rem; margin-top: 1.6rem; }
+.hero-start { background: #ffda55; color: #152747; text-decoration: none; }
+.hero-start:hover { background: #ffe688; }
+.hero-secondary { color: #edf4ff; text-underline-offset: .2em; font-weight: 600; }
+.hero-copy .hero-note { margin-top: .75rem; font-size: .875rem; }
+
+.hero-example {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #7598cb66;
+    border-radius: 1rem;
+    background: #0a1933;
+    box-shadow: 0 1.5rem 3rem #040c1c44;
+    animation: rise-in .65s .12s ease-out both;
+}
+.example-title, .example-output { display: flex; justify-content: space-between; gap: .75rem; padding: .65rem .85rem; font-size: .875rem; color: #bfd5f6; }
+.example-title { background: #142e53; }
+.example-output { align-items: flex-start; border-top: 1px solid #7598cb44; }
+.example-output #exampleResult { min-height: 3.2em; padding: 0; color: #ffda55; }
+.example-run { flex-shrink: 0; background: #142e53; border-color: #7598cb; color: #f3f8ff; }
+.example-run:hover:not(:disabled) { background: #21487b; }
+.hero-example pre { margin: 0; padding: 1rem .85rem; overflow-x: auto; font-size: .9rem; line-height: 1.75; }
+.example-keyword { color: #91bfff; }
+.example-string { color: #ffda55; }
+
+.landing-curriculum { padding-top: clamp(2.25rem, 5vw, 4rem); }
+.curriculum-heading h2 { font-size: clamp(1.65rem, 3.4vw, 2.6rem); letter-spacing: -.04em; }
+.curriculum-heading p { color: var(--muted); margin-top: .35rem; }
+.curriculum-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin-top: 1.25rem; }
+.curriculum-grid a {
+    display: grid;
+    align-content: start;
+    gap: .4rem;
+    padding: 1.05rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: .8rem;
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.curriculum-grid a:hover, .curriculum-grid a:focus-visible {
+    transform: translateY(-.2rem);
+    border-color: var(--accent);
+    box-shadow: 0 .4rem 1rem #10274e14;
+}
+.curriculum-grid span { color: var(--muted); font-size: .9rem; }
+.course-workspace [data-panel]:not([hidden]) { animation: panel-in .25s ease-out both; }
+
+.site-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 1.65rem clamp(.75rem, 3vw, 3rem);
+}
+.site-footer p { font-size: .875rem; }
+#lessonLoading { margin: .8rem clamp(.75rem, 3vw, 3rem); }
+
+@keyframes rise-in {
+    from { opacity: 0; transform: translateY(.6rem); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes dropdown-in {
+    from { opacity: 0; translate: 0 -.2rem; }
+    to { opacity: 1; translate: 0 0; }
+}
+@keyframes panel-in { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 800px) {
+    .navbar:has(.top-menu) { position: static; }
+    .nav-container:has(.top-menu) { flex-wrap: wrap; gap: .45rem .75rem; }
+    .top-menu { order: 4; flex-basis: 100%; margin: 0; }
+    .top-menu > summary { display: list-item; width: fit-content; color: var(--accent-ink); cursor: pointer; }
+    .top-links { align-items: stretch; flex-direction: column; padding-top: .35rem; }
+    .top-link { text-align: left; }
+    .top-menu .lesson-dropdown { position: static; box-shadow: none; margin-block: .25rem; }
+    .nav-actions { margin-left: auto; }
+    .landing-hero { grid-template-columns: minmax(0, 1fr); }
+    .curriculum-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 470px) {
+    .nav-container:has(.top-menu) .nav-actions { order: 3; margin-left: 0; }
+    .nav-account .btn { font-size: .8rem; }
+    .curriculum-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-copy, .hero-example, .lesson-dropdown, .course-workspace [data-panel]:not([hidden]) { animation: none; }
+    .curriculum-grid a { transition: none; }
+    .curriculum-grid a:hover, .curriculum-grid a:focus-visible { transform: none; }
+}

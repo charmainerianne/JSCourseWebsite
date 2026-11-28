@@ -1,44 +1,62 @@
-:root {
-    --bg-main: #f7fa78;
-    --bg-surface: #ffffff;
-    --bg-alt: #e8f5e9;
-    --primary: #2e7d32;
-    --primary-hover: #1b5e20;
-    --accent: #81c784;
-    --text-main: #212121;
-    --border-muted: #555555;
-    --shadow: 0 4px 12px rgba(0, 0, 0, 0.96);
-    --radius: 10px;
-    --transition: all 0.25s ease-in-out;
+﻿:root {
+    --page: #edf4ff;
+    --surface: #fff;
+    --surface-muted: #f5f8ff;
+    --ink: #10274e;
+    --muted: #465b7a;
+    --line: #cad9ee;
+    --accent: #164da6;
+    --accent-hover: #113c84;
+    --accent-soft: #dfeaff;
+    --accent-ink: #163f84;
+    --yellow: #ffda55;
+    --yellow-soft: #fff4bc;
+    --yellow-ink: #453500;
+    --green: #176843;
+    --green-soft: #e4f6ed;
+    --error: #ad2943;
+    --code: #10274e;
+    --radius: 1rem;
 }
 
 body.dark-mode {
-    --bg-main: #121b14;
-    --bg-surface: #1a271c;
-    --bg-alt: #162218;
-    --primary: #81c784;
-    --primary-hover: #a5d6a7;
-    --accent: #2e7d32;
-    --text-main: #e8f5e9;
-    --text-muted: #b0bec5;
-    --border-color: #2e4a31;
-    --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+    --page: #0a172d;
+    --surface: #10223e;
+    --surface-muted: #152c4e;
+    --ink: #f4f8ff;
+    --muted: #b7cae6;
+    --line: #37547c;
+    --accent: #2a62ba;
+    --accent-hover: #22549f;
+    --accent-soft: #1b3b66;
+    --accent-ink: #b9d5ff;
+    --yellow: #ffda55;
+    --yellow-soft: #443816;
+    --yellow-ink: #ffe384;
+    --green: #a0ebc4;
+    --green-soft: #214235;
+    --error: #ff9caf;
+    --code: #0a172d;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
+* { box-sizing: border-box; }
 
 body {
-    font-family: 'Poppins', sans-serif;
-    background-color: var(--bg-main);
-    color: var(--text-main);
-    line-height: 1.6;
-    transition: background-color 0.3s, color 0.3;
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 400 1rem / 1.6 Inter, system-ui, sans-serif;
+}
+
+h1, h2, p { margin: 0; }
+h1, h2 { line-height: 1.18; }
+a { color: var(--accent-ink); }
+button, input, textarea { font: inherit; }
+svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+[hidden], .hidden { display: none !important; }
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
 }
