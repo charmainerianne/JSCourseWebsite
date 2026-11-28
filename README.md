@@ -34,7 +34,7 @@ Open [JSBasics on localhost](http://127.0.0.1:8000/).
 | Objects | Module 05 covers properties, destructuring, and spread. |
 | Functions | Module 04 covers parameters, return values, and closures. |
 | Factory | In the app, `createCharacterByKey()` creates a companion by ID. [Companion factory](js/factories/conditionalFactories.js) |
-| JavaScript basics / variables | Module 01 covers `let`, `const`, data types, and operators. |
+| JavaScript basics (Variables) | Module 01 covers `let`, `const`, data types, and operators. |
 | Singleton Pattern | In the app, `CourseState.getInstance()` returns the shared state. [Course services](js/services/courseServices.js) |
 
 ## Important Notes
